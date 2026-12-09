@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elektrotechnik Erklärungen</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.8rem;
+    }
+    p.subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+    input[type="search"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    input[type="search"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    li a {
+      display: block;
+      padding: 0.9rem 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    li a:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .hint {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Elektrotechnik – HTML-Sammlung</h1>
+    <p class="subtitle">Kompakte Erklärungen und Übersichten für die Techniker-Ausbildung</p>
+
+    <input id="search" type="search" placeholder="Thema suchen (z. B. Transistor, Knotenpunkt, Mikrocontroller)...">
+
+    <ul id="list">
+      <!-- Beispiel-Einträge – Dateinamen an deine echten HTML-Dateien anpassen -->
+      <li>
+        <a href="knotenpunktanalyse.html">
+          Knotenpunktanalyse
+          <span class="hint">knotenpunktanalyse.html</span>
+        </a>
+      </li>
+      <li>
+        <a href="transistor-grundlagen.html">
+          Transistor-Grundlagen
+          <span class="hint">transistor-grundlagen.html</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    const input = document.getElementById('search');
+    const items = [...document.querySelectorAll('#list li')];
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach(li => {
+        const match = li.textContent.toLowerCase().includes(q);
+        li.style.display = match ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
