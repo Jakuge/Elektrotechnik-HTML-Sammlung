@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abb. 1: Verstärker eines Sensorsignals (induktiver Sensor) – Signal-Kino & Lernlabor</title>
+  <title>Abb. 1: Verstärker eines Sensorsignals – Direkter Signal-Film & Oszilloskop</title>
   <style>
     :root {
       --bg: #0a0f1a;
@@ -16,15 +16,10 @@
       --accent-2: #34d399;
       --warn: #fbbf24;
       --violet: #a78bfa;
-      --danger: #fb7185;
-      --copper: #f59e0b;
+      --influence: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -37,7 +32,6 @@
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(12, 19, 34, 0.92);
-      backdrop-filter: blur(8px);
       padding: 14px 22px;
       display: flex;
       flex-wrap: wrap;
@@ -49,20 +43,12 @@
       z-index: 20;
     }
 
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .brand h1 { font-size: 1.12rem; font-weight: 700; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
 
     .mode-switch {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--panel);
       padding: 4px;
       border-radius: 10px;
@@ -73,18 +59,14 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 7px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.18s ease;
+      font-size: 0.88rem;
     }
 
-    .mode-btn.active {
-      background: var(--accent);
-      color: #06101d;
-    }
+    .mode-btn.active { background: var(--accent); color: #06101d; }
 
     .main-container {
       max-width: 1480px;
@@ -96,9 +78,7 @@
     }
 
     @media (max-width: 1120px) {
-      .main-container {
-        grid-template-columns: 1fr;
-      }
+      .main-container { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -118,16 +98,10 @@
       margin-bottom: 12px;
     }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
     .badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -136,17 +110,8 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    .badge.green {
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--accent-2);
-      border-color: rgba(52, 211, 153, 0.35);
-    }
-
-    .badge.amber {
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
+    .badge.green { background: rgba(52, 211, 153, 0.14); color: var(--accent-2); border-color: rgba(52, 211, 153, 0.35); }
+    .badge.amber { background: rgba(251, 191, 36, 0.15); color: var(--warn); border-color: rgba(251, 191, 36, 0.35); }
 
     .transport-bar {
       display: flex;
@@ -157,7 +122,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .btn {
@@ -166,22 +131,13 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn:hover {
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn.primary {
-      background: var(--accent-2);
-      color: #052016;
-      border-color: transparent;
-    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn.primary { background: var(--accent-2); color: #052016; border-color: transparent; }
 
     .speed-group {
       display: flex;
@@ -202,27 +158,11 @@
       font-weight: 600;
     }
 
-    .speed-btn.active {
-      background: var(--warn);
-      color: #181102;
-      border-color: transparent;
-    }
+    .speed-btn.active { background: var(--warn); color: #181102; border-color: transparent; }
 
-    .timeline-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    input[type="range"] {
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    #timelineSlider {
-      flex: 1;
-    }
+    .timeline-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    #timelineSlider { flex: 1; }
 
     .svg-wrap {
       width: 100%;
@@ -233,20 +173,17 @@
       padding: 6px;
     }
 
-    svg#schematic {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-    }
+    svg#schematic { width: 100%; height: auto; display: block; user-select: none; }
 
-    .station-hit {
-      cursor: pointer;
-    }
-
-    .station-hit:hover .station-ring {
-      stroke: #0284c7;
-      stroke-width: 2.5;
+    .influence-callout {
+      margin-top: 10px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-left: 4px solid var(--influence);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #fecaca;
     }
 
     .status-banner {
@@ -263,84 +200,15 @@
       flex-wrap: wrap;
     }
 
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .scope-grid {
-      display: grid;
-      grid-template-columns: 1fr 124px;
-      gap: 12px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 560px) {
-      .scope-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .right-stack { display: flex; flex-direction: column; gap: 16px; }
 
     canvas#scopeCanvas {
       width: 100%;
-      height: 235px;
+      height: 245px;
       background: #070c16;
       border: 1px solid var(--border);
       border-radius: 10px;
       display: block;
-    }
-
-    .dc-tower-box {
-      background: #070c16;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .dc-tower-title {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .dc-bar-track {
-      position: relative;
-      width: 34px;
-      height: 150px;
-      background: #111a2e;
-      border: 1px solid #2b3c5e;
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 6px 0;
-    }
-
-    .dc-bar-fill {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 0%;
-      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
-      transition: height 0.05s linear;
-    }
-
-    .dc-bar-val {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .dc-bar-sub {
-      font-size: 0.72rem;
-      color: var(--accent-2);
-      font-weight: 600;
-      margin-top: 2px;
     }
 
     .metrics-grid {
@@ -351,9 +219,7 @@
     }
 
     @media (max-width: 640px) {
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .metric-box {
@@ -363,38 +229,10 @@
       padding: 8px 10px;
     }
 
-    .metric-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    .metric-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .metric-value { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
 
-    .metric-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .trimmer-box {
-      margin-top: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    .explanation-box h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
+    .explanation-box h3 { font-size: 1.04rem; margin-bottom: 8px; color: #fff; }
 
     .explain-block {
       background: var(--panel-2);
@@ -406,7 +244,7 @@
 
     .explain-tag {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -415,81 +253,30 @@
       margin-bottom: 6px;
     }
 
-    .tag-realschule {
-      background: rgba(52, 211, 153, 0.16);
-      color: var(--accent-2);
-    }
+    .tag-realschule { background: rgba(52, 211, 153, 0.16); color: var(--accent-2); }
+    .tag-techniker { background: rgba(167, 139, 250, 0.18); color: var(--violet); }
+    .tag-bias { background: rgba(251, 191, 36, 0.18); color: var(--warn); }
 
-    .tag-techniker {
-      background: rgba(167, 139, 250, 0.18);
-      color: var(--violet);
-    }
-
-    .tag-ap {
-      background: rgba(251, 191, 36, 0.18);
-      color: var(--warn);
-    }
-
-    .station-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .station-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     .chip {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip.active {
-      background: var(--accent);
-      color: #05111f;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .chip.ap-chip {
-      border-color: rgba(251, 191, 36, 0.45);
-      color: var(--warn);
-    }
-
-    .chip.ap-chip.active {
-      background: var(--warn);
-      color: #1a1203;
-    }
-
-    .calc-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-      margin-top: 6px;
-    }
-
-    .calc-table th,
-    .calc-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 6px 6px;
-      text-align: left;
-    }
-
-    .calc-table th {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .chip.active { background: var(--accent); color: #05111f; border-color: transparent; font-weight: 700; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <h1>Abb. 1: Verstärker eines Sensorsignals (induktiver Sensor)</h1>
-      <p>Physikalisch exakter Signal-Film, getrennte DC-Arbeitspunkte (12 V L+) &amp; Realschul- / Techniker-Erklärungen</p>
+      <p>Direkter Signalpfad ohne Hin-und-Zurück · Einflusslinien · Vorspannungsarten · Saubere Sinuskurve + DC-Sockel</p>
     </div>
     <div class="mode-switch">
       <button id="modeFilmBtn" class="mode-btn active" type="button">Gesamtfilm</button>
@@ -498,14 +285,13 @@
   </header>
 
   <div class="main-container">
-    <!-- LINKE SEITE: SCHALTPLAN & STEUERUNG -->
     <section class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>Schaltplan &amp; Signalverlauf</span>
+          <span>Schaltplan &amp; direkter Signalweg</span>
           <span id="phaseBadge" class="badge green">Film läuft</span>
         </div>
-        <span class="badge amber">L+ = 12,0 V DC · Trimmer R15 kalibriert</span>
+        <span class="badge amber">L+ = 12,0 V DC · Reiner Sinus im Scope</span>
       </div>
 
       <div class="transport-bar">
@@ -514,7 +300,7 @@
         <button id="nextBtn" class="btn" type="button">Weiter ▶</button>
         <button id="restartBtn" class="btn" type="button">↺ Neustart</button>
 
-        <div class="speed-group" title="0,35× ist Normaltempo; darunter Zeitlupe">
+        <div class="speed-group">
           <span style="font-size:0.75rem;color:var(--muted);margin-right:3px;">Tempo:</span>
           <button class="speed-btn active" data-speed="0.35" type="button">0,35× Normal</button>
           <button class="speed-btn" data-speed="0.20" type="button">0,20×</button>
@@ -525,7 +311,7 @@
       </div>
 
       <div class="timeline-row">
-        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 15</span>
+        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 12</span>
         <input id="timelineSlider" type="range" min="0" max="1000" value="0" />
         <span id="progressPct" style="font-size:0.82rem;color:var(--accent);min-width:44px;text-align:right;">0%</span>
       </div>
@@ -542,39 +328,31 @@
             </filter>
           </defs>
 
-          <!-- Äußerer Schaltplanrahmen -->
           <rect x="14" y="12" width="792" height="474" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" />
 
-          <!-- Obere Versorgungsschiene L+ -->
+          <!-- L+ Schiene -->
           <line x1="76" y1="46" x2="718" y2="46" stroke="#0f172a" stroke-width="2.4" />
           <text x="64" y="38" font-size="17" font-weight="700" fill="#0f172a">L+</text>
 
-          <!-- Masse-Symbole (T-Balken unten) -->
+          <!-- Masse-Symbole -->
           <g stroke="#0f172a" stroke-width="2.2" fill="none">
-            <line x1="88" y1="432" x2="88" y2="452" />
-            <line x1="72" y1="452" x2="104" y2="452" />
-            <line x1="146" y1="364" x2="146" y2="452" />
-            <line x1="130" y1="452" x2="162" y2="452" />
-            <line x1="208" y1="382" x2="208" y2="452" />
-            <line x1="192" y1="452" x2="224" y2="452" />
-            <line x1="286" y1="418" x2="286" y2="452" />
-            <line x1="270" y1="452" x2="302" y2="452" />
-            <line x1="504" y1="418" x2="504" y2="452" />
-            <line x1="488" y1="452" x2="520" y2="452" />
-            <line x1="598" y1="418" x2="598" y2="452" />
-            <line x1="582" y1="452" x2="614" y2="452" />
-            <line x1="686" y1="418" x2="686" y2="452" />
-            <line x1="670" y1="452" x2="702" y2="452" />
+            <line x1="88" y1="432" x2="88" y2="452" /><line x1="72" y1="452" x2="104" y2="452" />
+            <line x1="146" y1="364" x2="146" y2="452" /><line x1="130" y1="452" x2="162" y2="452" />
+            <line x1="208" y1="382" x2="208" y2="452" /><line x1="192" y1="452" x2="224" y2="452" />
+            <line x1="286" y1="418" x2="286" y2="452" /><line x1="270" y1="452" x2="302" y2="452" />
+            <line x1="504" y1="418" x2="504" y2="452" /><line x1="488" y1="452" x2="520" y2="452" />
+            <line x1="598" y1="418" x2="598" y2="452" /><line x1="582" y1="452" x2="614" y2="452" />
+            <line x1="686" y1="418" x2="686" y2="452" /><line x1="670" y1="452" x2="702" y2="452" />
           </g>
 
-          <!-- Induktiver Sensor links (Spule) -->
+          <!-- Sensor -->
           <g stroke="#0f172a" stroke-width="2.2" fill="none">
             <line x1="88" y1="322" x2="88" y2="342" />
             <path d="M 88 342 C 74 342, 74 356, 88 356 C 74 356, 74 370, 88 370 C 74 370, 74 384, 88 384 C 74 384, 74 398, 88 398" />
             <line x1="88" y1="398" x2="88" y2="432" />
           </g>
 
-          <!-- C16 (3,3 nF) parallel zum Sensor gegen Masse -->
+          <!-- C16 -->
           <line x1="88" y1="322" x2="146" y2="322" stroke="#0f172a" stroke-width="2" />
           <line x1="146" y1="322" x2="146" y2="338" stroke="#0f172a" stroke-width="2" />
           <line x1="130" y1="338" x2="162" y2="338" stroke="#0f172a" stroke-width="2.4" />
@@ -583,7 +361,7 @@
           <text x="105" y="357" font-size="14" font-weight="700" fill="#0f172a">C16</text>
           <text x="103" y="384" font-size="13" fill="#0f172a">3,3 nF</text>
 
-          <!-- C18 (2,2 µF) Koppelkondensator zur Basis V1 -->
+          <!-- C18 -->
           <line x1="88" y1="322" x2="88" y2="274" stroke="#0f172a" stroke-width="2" />
           <line x1="88" y1="274" x2="142" y2="274" stroke="#0f172a" stroke-width="2" />
           <line x1="142" y1="256" x2="142" y2="292" stroke="#0f172a" stroke-width="2.4" />
@@ -592,14 +370,13 @@
           <text x="128" y="232" font-size="14" font-weight="700" fill="#0f172a">C18</text>
           <text x="122" y="249" font-size="13" fill="#0f172a">2,2 µF</text>
 
-          <!-- R14 (47 kΩ) von L+ an Basis V1 -->
+          <!-- R14 & R15 -->
           <line x1="208" y1="46" x2="208" y2="148" stroke="#0f172a" stroke-width="2" />
           <rect x="198" y="148" width="20" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="208" y1="200" x2="208" y2="274" stroke="#0f172a" stroke-width="2" />
           <text x="152" y="170" font-size="14" font-weight="700" fill="#0f172a">R14</text>
           <text x="148" y="188" font-size="13" fill="#0f172a">47kΩ</text>
 
-          <!-- R15 (5,6 kΩ Trimmer) von Basis V1 an Masse -->
           <line x1="208" y1="274" x2="208" y2="314" stroke="#0f172a" stroke-width="2" />
           <rect x="198" y="314" width="20" height="50" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="186" y1="368" x2="226" y2="312" stroke="#0f172a" stroke-width="2" />
@@ -608,14 +385,13 @@
           <text x="152" y="346" font-size="14" font-weight="700" fill="#0f172a">R15</text>
           <text x="146" y="364" font-size="13" fill="#0f172a">5,6kΩ</text>
 
-          <!-- Stufe 1: V1 (NPN) + R18 (8,2 kΩ) + R19 (1,2 kΩ) -->
+          <!-- V1, R18, R19 -->
           <line x1="312" y1="46" x2="312" y2="86" stroke="#0f172a" stroke-width="2" />
           <rect x="302" y="86" width="20" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="312" y1="138" x2="312" y2="246" stroke="#0f172a" stroke-width="2" />
           <text x="260" y="108" font-size="14" font-weight="700" fill="#0f172a">R18</text>
           <text x="256" y="126" font-size="13" fill="#0f172a">8,2kΩ</text>
 
-          <!-- V1 Transistor-Symbol -->
           <circle cx="272" cy="274" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
           <line x1="236" y1="274" x2="262" y2="274" stroke="#0f172a" stroke-width="2.2" />
           <line x1="262" y1="258" x2="262" y2="290" stroke="#0f172a" stroke-width="2.8" />
@@ -626,13 +402,12 @@
           <line x1="286" y1="302" x2="286" y2="348" stroke="#0f172a" stroke-width="2" />
           <text x="234" y="242" font-size="15" font-weight="700" fill="#0f172a">V1</text>
 
-          <!-- R19 (1,2 kΩ) am Emitter V1 -->
           <rect x="276" y="348" width="20" height="50" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="286" y1="398" x2="286" y2="418" stroke="#0f172a" stroke-width="2" />
           <text x="302" y="372" font-size="14" font-weight="700" fill="#0f172a">R19</text>
           <text x="302" y="390" font-size="13" fill="#0f172a">1,2kΩ</text>
 
-          <!-- Messpunkt (1) und R21 (2,2 kΩ) -->
+          <!-- MP 1 & R21 -->
           <line x1="312" y1="202" x2="366" y2="202" stroke="#0f172a" stroke-width="2" />
           <circle cx="342" cy="176" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
           <text x="337" y="181" font-size="14" font-weight="700" fill="#0f172a">1</text>
@@ -642,7 +417,7 @@
           <text x="368" y="228" font-size="13" fill="#0f172a">2,2kΩ</text>
           <line x1="418" y1="202" x2="462" y2="202" stroke="#0f172a" stroke-width="2" />
 
-          <!-- Stufe 2: PNP-Transistor V2 mit Emitter an L+ und C20 (4,7 nF) Miller-Kondensator -->
+          <!-- V2 + C20 + R23 + MP 2 -->
           <line x1="504" y1="46" x2="504" y2="154" stroke="#0f172a" stroke-width="2" />
           <circle cx="504" cy="178" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
           <line x1="462" y1="202" x2="494" y2="202" stroke="#0f172a" stroke-width="2.2" />
@@ -653,7 +428,6 @@
           <line x1="504" y1="202" x2="504" y2="348" stroke="#0f172a" stroke-width="2" />
           <text x="462" y="160" font-size="15" font-weight="700" fill="#0f172a">V2</text>
 
-          <!-- C20 (4,7 nF) Miller-Kondensator zwischen Basis V2 (hinter R21) und Kollektor V2 -->
           <line x1="440" y1="202" x2="440" y2="274" stroke="#0f172a" stroke-width="2" />
           <line x1="440" y1="274" x2="456" y2="274" stroke="#0f172a" stroke-width="2" />
           <line x1="456" y1="256" x2="456" y2="292" stroke="#0f172a" stroke-width="2.4" />
@@ -662,17 +436,16 @@
           <text x="412" y="250" font-size="14" font-weight="700" fill="#0f172a">C20</text>
           <text x="406" y="268" font-size="13" fill="#0f172a">4,7 nF</text>
 
-          <!-- R23 (8,2 kΩ) am Kollektor V2 gegen Masse -->
           <rect x="494" y="348" width="20" height="50" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="504" y1="398" x2="504" y2="418" stroke="#0f172a" stroke-width="2" />
           <text x="444" y="372" font-size="14" font-weight="700" fill="#0f172a">R23</text>
           <text x="440" y="390" font-size="13" fill="#0f172a">8,2kΩ</text>
 
-          <!-- Messpunkt (2) und C24 (0,47 µF) -->
           <line x1="504" y1="292" x2="544" y2="292" stroke="#0f172a" stroke-width="2" />
           <circle cx="484" cy="242" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
           <text x="479" y="247" font-size="14" font-weight="700" fill="#0f172a">2</text>
 
+          <!-- C24 -->
           <line x1="544" y1="274" x2="544" y2="292" stroke="#0f172a" stroke-width="2" />
           <line x1="544" y1="274" x2="554" y2="274" stroke="#0f172a" stroke-width="2" />
           <line x1="554" y1="256" x2="554" y2="292" stroke="#0f172a" stroke-width="2.4" />
@@ -681,7 +454,7 @@
           <text x="536" y="232" font-size="14" font-weight="700" fill="#0f172a">C24</text>
           <text x="532" y="249" font-size="13" fill="#0f172a">0,47 µF</text>
 
-          <!-- Basis-Spannungsteiler V3: R26 (220 kΩ) + R27 (100 kΩ) -->
+          <!-- R26 & R27 -->
           <line x1="598" y1="46" x2="598" y2="148" stroke="#0f172a" stroke-width="2" />
           <rect x="588" y="148" width="20" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="598" y1="200" x2="598" y2="274" stroke="#0f172a" stroke-width="2" />
@@ -694,7 +467,7 @@
           <text x="544" y="372" font-size="14" font-weight="700" fill="#0f172a">R27</text>
           <text x="540" y="390" font-size="13" fill="#0f172a">100kΩ</text>
 
-          <!-- Stufe 3: V3 (NPN) + R28 (5,6 kΩ) + R29 (22 kΩ) + C28 (2,2 µF) -->
+          <!-- V3, R28, R29, C28 -->
           <line x1="712" y1="46" x2="712" y2="86" stroke="#0f172a" stroke-width="2" />
           <rect x="702" y="86" width="20" height="52" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
           <line x1="712" y1="138" x2="712" y2="246" stroke="#0f172a" stroke-width="2" />
@@ -716,7 +489,6 @@
           <text x="702" y="372" font-size="14" font-weight="700" fill="#0f172a">R29</text>
           <text x="702" y="390" font-size="13" fill="#0f172a">22kΩ</text>
 
-          <!-- C28 (2,2 µF) Ausgangs-Koppelkondensator -->
           <line x1="712" y1="184" x2="742" y2="184" stroke="#0f172a" stroke-width="2" />
           <line x1="742" y1="166" x2="742" y2="202" stroke="#0f172a" stroke-width="2.4" />
           <line x1="754" y1="166" x2="754" y2="202" stroke="#0f172a" stroke-width="2.4" />
@@ -724,57 +496,40 @@
           <text x="736" y="138" font-size="14" font-weight="700" fill="#0f172a">C28</text>
           <text x="730" y="156" font-size="13" fill="#0f172a">2,2 µF</text>
 
-          <!-- Aktive Station-Ringe & Klickbereiche -->
+          <!-- Dynamische Einflusslinien & Markierungen -->
+          <g id="influenceLayer"></g>
           <g id="stationMarkers"></g>
 
-          <!-- Signal-Leuchtpunkt auf der Leiterbahn -->
+          <!-- Direkter Signalpunkt -->
           <circle id="signalDot" cx="88" cy="365" r="8.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" filter="url(#glowSpot)" />
         </svg>
+      </div>
+
+      <div id="influenceBox" class="influence-callout">
+        <strong>Einflusslinie:</strong> <span id="influenceText">Start am induktiven Sensor – kleines Wechselspannungssignal (~25 mVss) mit feiner Störwelligkeit.</span>
       </div>
 
       <div class="status-banner">
         <div>
           <strong id="statusTitle">Station 1: Induktiver Sensor</strong>
-          <div id="statusDetail" style="font-size:0.84rem;color:var(--muted);">Liefert ein kleines Wechselspannungssignal (~30 mVss) mit feiner Störwelligkeit.</div>
+          <div id="statusDetail" style="font-size:0.84rem;color:var(--muted);">Direkter Weg ohne Hin-und-Zurück.</div>
         </div>
-        <span id="dwellIndicator" class="badge">Fahrt auf Leitung</span>
-      </div>
-
-      <div class="trimmer-box">
-        <div>
-          <strong>Trimmer R15 (5,6 kΩ max):</strong>
-          <span id="trimmerValText" style="color:var(--warn);font-weight:700;">3,15 kΩ</span>
-          <span style="color:var(--muted);">→ U_B1 = <span id="ub1Val">0,75 V</span>, U_C1 (AP 1) = <span id="uc1Val">11,32 V</span></span>
-        </div>
-        <input id="r15Slider" type="range" min="1.0" max="5.6" step="0.05" value="3.15" style="width:170px;" />
+        <span id="dwellIndicator" class="badge">Unterwegs</span>
       </div>
     </section>
 
-    <!-- RECHTE SEITE: OSZILLOSKOP, DC-TURM & ERKLÄRUNGEN -->
     <div class="right-stack">
       <section class="card">
         <div class="card-header">
-          <div class="card-title">
-            <span>Stehendes Oszilloskop &amp; DC-Arbeitspunkt</span>
-          </div>
-          <span id="waveTypeBadge" class="badge green">Sauberer Sinus</span>
+          <div class="card-title"><span>Oszilloskop (Reiner Sinus + DC-Sockel)</span></div>
+          <span class="badge green">Keine Eindellung</span>
         </div>
 
-        <div class="scope-grid">
-          <canvas id="scopeCanvas" width="520" height="235"></canvas>
-          <div class="dc-tower-box">
-            <div class="dc-tower-title">DC-Sockel<br/>(0–12 V L+)</div>
-            <div class="dc-bar-track">
-              <div id="dcBarFill" class="dc-bar-fill"></div>
-            </div>
-            <div id="dcBarVal" class="dc-bar-val">0,00 V</div>
-            <div id="dcDropVal" class="dc-bar-sub">ΔU_R: 0,00 V</div>
-          </div>
-        </div>
+        <canvas id="scopeCanvas" width="540" height="245"></canvas>
 
         <div class="metrics-grid">
           <div class="metric-box">
-            <div class="metric-label">Gleichspannung U_DC</div>
+            <div class="metric-label">DC-Sockel (U_DC)</div>
             <div id="mUdc" class="metric-value" style="color:var(--accent);">0,00 V</div>
           </div>
           <div class="metric-box">
@@ -782,8 +537,8 @@
             <div id="mIdc" class="metric-value" style="color:var(--warn);">0,0 µA</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">Signalhub AC (Vpp)</div>
-            <div id="mVac" class="metric-value" style="color:var(--accent-2);">30,0 mVss</div>
+            <div class="metric-label">Sinushub (Vpp)</div>
+            <div id="mVac" class="metric-value" style="color:var(--accent-2);">25,0 mVss</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">Störwelligkeit</div>
@@ -794,91 +549,28 @@
 
       <section class="card explanation-box">
         <div class="card-header">
-          <div class="card-title">
-            <span>Erklärung zum aktuellen Punkt</span>
-          </div>
-          <span id="stationKindBadge" class="badge">Bauteil / Knoten</span>
+          <div class="card-title"><span>Erklärung &amp; Vorspannungs-Analyse</span></div>
+          <span id="biasTypeBadge" class="badge amber">Kein DC-Offset</span>
         </div>
 
-        <h3 id="expTitle">Induktiver Sensor</h3>
+        <h3 id="expTitle">1. Induktiver Sensor</h3>
 
         <div class="explain-block">
-          <span class="explain-tag tag-realschule">Einfach erklärt (Realschule)</span>
+          <span class="explain-tag tag-realschule">Realschule (Einfach erklärt)</span>
           <p id="expSimple"></p>
         </div>
 
         <div class="explain-block">
-          <span class="explain-tag tag-techniker">Qualitativ / Fachlich (Techniker)</span>
+          <span class="explain-tag tag-techniker">Techniker (Qualitativ &amp; physikalisch)</span>
           <p id="expTech"></p>
         </div>
 
-        <div id="apReasonBlock" class="explain-block" style="border-color:rgba(251,191,36,0.45);">
-          <span class="explain-tag tag-ap">Warum entsteht hier diese Gleichspannung / dieser Strom?</span>
-          <p id="expApReason"></p>
+        <div class="explain-block" style="border-color:rgba(251,191,36,0.45);">
+          <span class="explain-tag tag-bias">Vorspannung / DC-Entstehung</span>
+          <p id="expBias"></p>
         </div>
 
-        <div style="margin-top:8px;">
-          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Alle 15 Stationen (inkl. Arbeitspunkte AP 1–AP 3):</div>
-          <div id="stationChips" class="station-chips"></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card-title" style="margin-bottom:6px;">Physikalische Arbeitspunkt- &amp; Stromtabelle (L+ = 12,0 V)</div>
-        <table class="calc-table">
-          <thead>
-            <tr>
-              <th>Stufe / Punkt</th>
-              <th>U_DC (Ruhe)</th>
-              <th>I_DC (Ruhe)</th>
-              <th>Signalform &amp; Funktion</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Sensor → C16 → C18</td>
-              <td>0,00 V</td>
-              <td>0,0 µA</td>
-              <td>Sinus (~30 mVss), C16 glättet Störwelligkeit, C18 trennt DC</td>
-            </tr>
-            <tr>
-              <td>Basis V1 (R14/R15)</td>
-              <td>+0,75 V</td>
-              <td>0,35 µA (Iq: 239 µA)</td>
-              <td>Arbeitspunkt-Vorspannung über Trimmer R15</td>
-            </tr>
-            <tr>
-              <td><strong>AP 1</strong> (Kollektor V1 / MP 1)</td>
-              <td>+11,32 V</td>
-              <td>83,0 µA</td>
-              <td>Verstärkter Sinus (~205 mVss, v_u1 ≈ -6,8×) an Schaltschwelle V2</td>
-            </tr>
-            <tr>
-              <td>V2 + Miller-C20</td>
-              <td>+11,35 V (Basis)</td>
-              <td>~0 µA (Ruhe)</td>
-              <td>PNP-Impulsformer; C20 verrundet Schaltflanken</td>
-            </tr>
-            <tr>
-              <td><strong>AP 2</strong> (Kollektor V2 / MP 2)</td>
-              <td>0,00 V (Puls: +11,8 V)</td>
-              <td>0,00 mA (Puls: 1,44 mA)</td>
-              <td>Entstörtes Rechteck-/Trapezsignal (~11,5 Vss)</td>
-            </tr>
-            <tr>
-              <td>C24 → Basis V3 (R26/R27)</td>
-              <td>0,00 V → +3,75 V</td>
-              <td>0,70 µA (Iq: 37,5 µA)</td>
-              <td>DC-Entkopplung durch C24, Teiler auf +3,75 V</td>
-            </tr>
-            <tr>
-              <td><strong>AP 3</strong> (Kollektor V3) → C28</td>
-              <td>+11,21 V → 0,00 V</td>
-              <td>141 µA → 0,0 µA</td>
-              <td>Treiber (v_u3 ≈ -0,255×) auf ~2,90 Vss; C28 liefert 0 V DC</td>
-            </tr>
-          </tbody>
-        </table>
+        <div id="stationChips" class="station-chips"></div>
       </section>
     </div>
   </div>
@@ -887,546 +579,310 @@
     const STATIONS = [
       {
         id: 'sensor',
-        label: '1. Sensor',
-        short: 'Sensor',
+        short: '1. Sensor',
         x: 88, y: 365,
-        isAP: false,
-        title: '1. Induktiver Sensor (Spule)',
-        statusDetail: 'Erzeugt ein kleines Wechselspannungssignal (~30 mVss) mit feiner Störwelligkeit.',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 30.0,
-        noiseMv: 4.0,
-        waveMode: 'sine',
-        phaseRad: 0.0,
-        uDropV: 0.0,
-        dwellSec: 2.2,
-        simple: 'Der induktive Sensor ist wie eine kleine Spule, in der durch vorbeibewegtes Metall eine winzige Wechselspannung (ca. 30 mVss) entsteht. Weil in der Werkstatt oder am Kabel schnell kleine Störungen einstreuen, ist die Kurve anfangs noch leicht unruhig.',
-        tech: 'Eine Induktionsspule liefert nach dem Induktionsgesetz eine geschwindigkeitsabhängige Wechselspannung ohne eigenen Gleichspannungsanteil (0,00 V DC). Hochfrequente Störfelder koppeln induktiv oder kapazitiv als feine Welligkeit ein.',
-        apReason: 'Kein DC-Sockel vorhanden: Die Spule liegt einseitig auf Masse (0 V) und besitzt keine eigene Gleichspannungsquelle.'
+        uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 4.0,
+        phaseRad: 0.0, dwellSec: 2.2,
+        biasType: 'Kein DC-Offset',
+        influenceFrom: null,
+        influenceText: 'Sensor liefert kleine Wechselspannung (~25 mVss) mit Störwelligkeit.',
+        simple: 'Die Spule erzeugt eine kleine Sinuswelle. Weil Leitungen Störungen aufnehmen, zappelt die Kurve am Anfang noch leicht.',
+        tech: 'Induktiver Geber mit 0,00 V DC Ruhespannung und überlagerter hochfrequenter Störwelligkeit.',
+        bias: 'Keine Vorspannung vorhanden: Ein Ende liegt auf Masse (0 V), es gibt keine Gleichspannungsquelle.'
       },
       {
         id: 'c16',
-        label: '2. C16 (3,3 nF)',
-        short: 'C16',
+        short: '2. C16',
         x: 146, y: 342,
-        isAP: false,
-        title: '2. Entstörkondensator C16 (3,3 nF)',
-        statusDetail: 'Glättet die feine hochfrequente Störwelligkeit gegen Masse; der Nutz-Sinus bleibt sauber.',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 30.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: 0.0,
-        uDropV: 0.0,
-        dwellSec: 2.8,
-        simple: 'C16 schluckt die feinen, zappeligen Störungen nach Masse ab, während die eigentliche Nutzwelle glatt und sauber weiterlaufen darf.',
-        tech: 'Der Kondensator C16 (3,3 nF) bildet zusammen mit dem Innenwiderstand der Sensorspule einen Tiefpass gegen Masse. Für hohe Störfrequenzen sinkt der Blindwiderstand X_C = 1/(2πfC), sodass Störanteile abgeleitet werden und eine saubere Sinuskurve übrig bleibt.',
-        apReason: 'Für Gleichspannung (f = 0 Hz) ist ein Kondensator offen – es fließt kein Gleichstrom ab, U_DC bleibt bei 0,00 V.'
+        uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 0.3,
+        phaseRad: 0.0, dwellSec: 2.8,
+        biasType: 'Kein DC-Offset',
+        influenceFrom: { x: 208, y: 340, label: 'Einfluss R15 (5,6 kΩ)' },
+        influenceText: 'Einflusslinie von R15: Der niederohmige Pfad über R15/Masse bestimmt den Fußpunkt, während C16 (3,3 nF) hohe Störungen ableitet.',
+        simple: 'C16 bügelt die feinen Störzacken weg, sodass die Sinuskurve glatt wird.',
+        tech: 'C16 (3,3 nF) bildet gegen Masse einen Tiefpass für Störfrequenzen, während der Nutz-Sinus sauber passiert.',
+        bias: 'Für Gleichstrom sperrt C16 – es entsteht kein DC-Sockel (0,00 V).'
       },
       {
         id: 'c18',
-        label: '3. C18 (2,2 µF)',
-        short: 'C18',
+        short: '3. C18',
         x: 148, y: 274,
-        isAP: false,
-        title: '3. Koppelkondensator C18 (2,2 µF)',
-        statusDetail: 'Trennt Gleichspannung sauber ab und lässt das Wechselspannungssignal unverformt durch.',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 30.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: 0.0,
-        uDropV: 0.0,
-        dwellSec: 2.4,
-        simple: 'C18 lässt nur die Wechselwelle hindurch und blockt Gleichspannung ab, damit sich der Sensor und die Transistorstufe nicht gegenseitig verbiegen.',
-        tech: 'C18 (2,2 µF) wirkt als Koppelkondensator (Hochpass mit dem Eingangswiderstand der V1-Stufe). Er verhindert, dass der Gleichstrom-Arbeitspunkt von V1 auf die Sensorspule zurückwirkt.',
-        apReason: 'Hinter C18 liegt zunächst noch kein eigener DC-Sockel vor – die Gleichspannung wird erst über den Basis-Spannungsteiler R14/R15 eingestellt.'
+        uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 0.3,
+        phaseRad: 0.0, dwellSec: 2.4,
+        biasType: 'DC-Trennung',
+        influenceFrom: { x: 208, y: 274, label: 'Teilerknoten R14/R15' },
+        influenceText: 'Einflusslinie zum Teilerknoten R14/R15: C18 trennt die Gleichspannung des Teilers vom Sensor ab.',
+        simple: 'C18 lässt die Sinuswelle durch, blockt aber Gleichspannung ab.',
+        tech: 'Koppelkondensator (2,2 µF): entkoppelt Gleichspannungen und leitet das AC-Signal weiter.',
+        bias: 'Keine eigene Vorspannung; trennt Gleichspannungspegel voneinander.'
       },
       {
-        id: 'div1',
-        label: '4. Teiler R14/R15',
-        short: 'R14/R15',
-        x: 208, y: 274,
-        isAP: true,
-        title: '4. Basis-Spannungsteiler R14 (47 kΩ) & Trimmer R15 (5,6 kΩ)',
-        statusDetail: 'Stellt an der Basis von V1 eine ruhige Vorspannung von +0,75 V DC ein.',
-        uDc: 0.75,
-        iDcUa: 0.35,
-        vppMv: 30.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: 0.0,
-        uDropV: 11.25,
-        dwellSec: 3.0,
-        simple: 'R14 und der einstellbare Widerstand R15 teilen die 12 V so auf, dass an der Basis von V1 genau +0,75 V anliegen – gerade so viel, dass der Transistor sauber arbeiten kann.',
-        tech: 'Der Spannungsteiler aus R14 (47 kΩ) und dem Trimmer R15 (eingestellt auf ca. 3,15 kΩ) legt U_B1 ≈ +0,75 V fest. Der Querstrom beträgt I_q1 ≈ 12 V / (47 kΩ + 3,15 kΩ) ≈ 239 µA; der Basisstrom I_B1 liegt im Bereich unter 1 µA.',
-        apReason: 'Von den 12,0 V (L+) fallen 11,25 V über R14 ab; an der Basis von V1 bleiben genau +0,75 V DC übrig (mit einem sehr kleinen Basisstrom von ~0,35 µA).'
+        id: 'div1_mid',
+        short: '4. Teiler R14/R15',
+        x: 222, y: 274,
+        uDc: 1.28, iDcUa: 0.5, vppMv: 25.0, noiseMv: 0.3,
+        phaseRad: 0.0, dwellSec: 3.2,
+        biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
+        influenceFrom: { x: 208, y: 174, label: 'Spannungsteiler R14 (47kΩ) / R15 (5,6kΩ)' },
+        influenceText: 'Hier zwischen Teiler R14/R15 und Basis V1: Der Spannungsteiler legt die Basisvorspannung fest.',
+        simple: 'Der Punkt bleibt in der Mitte zwischen Spannungsteiler und Basis stehen: R14 und R15 stellen eine ruhige Vorspannung von ca. +1,28 V ein, damit V1 überhaupt loslegen kann.',
+        tech: 'Arbeitspunkt-Vorspannung durch Spannungsteiler R14 (47 kΩ) und R15 (5,6 kΩ): U_B1 ≈ 12 V · 5,6 / (47 + 5,6) ≈ +1,28 V (I_q1 ≈ 228 µA).',
+        bias: 'Arbeitspunkt-Vorspannung (DC-Ruhepunkt): Hebt das Basispotenzial auf +1,28 V, damit V1 im aktiven Bereich arbeitet.'
       },
       {
         id: 'v1',
-        label: '5. Transistor V1',
-        short: 'V1',
+        short: '5. V1',
         x: 272, y: 274,
-        isAP: false,
-        title: '5. Vorverstärker-Transistor V1 (NPN)',
-        statusDetail: 'Verstärkt den sauberen Sinus (~6,8-fach auf ~205 mVss); DC-Sockel ändert sich hier noch nicht.',
-        uDc: 0.75,
-        iDcUa: 83.0,
-        vppMv: 205.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: Math.PI,
-        uDropV: 11.25,
-        dwellSec: 3.4,
-        simple: 'V1 macht aus der kleinen Sinuskurve eine deutlich größere Sinuskurve (ungefähr 6,8-mal so hoch). Im Transistor selbst wird die Gleichspannung noch nicht hochgezogen – das passiert erst am Kollektor-Arbeitspunkt dahinter.',
-        tech: 'V1 arbeitet als gegengekoppelte Emitterschaltung (R18 = 8,2 kΩ im Kollektor, R19 = 1,2 kΩ im Emitter). Die Spannungsverstärkung beträgt v_u1 ≈ -R18 / R19 ≈ -6,83, wodurch das Signal auf ca. 205 mVss anwächst.',
-        apReason: 'In V1 findet die Signalverstärkung statt; der Kollektor-Ruhepegel (AP 1) wird erst am Arbeitswiderstand R18 gegen L+ (12 V) wirksam.'
+        uDc: 1.28, iDcUa: 525.0, vppMv: 180.0,
+        noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 3.4,
+        biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
+        influenceFrom: { x: 286, y: 373, label: 'Gegenkopplung R19 (1,2 kΩ)' },
+        influenceText: 'Einflusslinie von R19 (1,2 kΩ): Stabilisiert den Strom durch V1 und bestimmt zusammen mit R18 die Verstärkung.',
+        simple: 'Jetzt geht das Signal in den Transistor V1: Die Sinuskurve wird deutlich größer (ca. 7-fach verstärkt) und bleibt ein sauberer Sinus.',
+        tech: 'Gegengekoppelte Emitterschaltung (R18 = 8,2 kΩ, R19 = 1,2 kΩ): verstärkt linear auf ca. 180 mVss.',
+        bias: 'Arbeitspunkt-Vorspannung über R14/R15 + R19: U_E1 ≈ 0,63 V → I_C1 ≈ 0,525 mA.'
       },
       {
-        id: 'ap1',
-        label: '6. AP 1 (MP 1)',
-        short: 'AP 1',
+        id: 'mp1',
+        short: '6. MP (1)',
         x: 342, y: 202,
-        isAP: true,
-        title: '6. Arbeitspunkt AP 1 (Kollektor V1 / Messpunkt 1)',
-        statusDetail: 'Kollektor-Ruhespannung steigt auf +11,32 V DC bei I_C1 ≈ 83 µA – genau an der Schaltschwelle von V2.',
-        uDc: 11.32,
-        iDcUa: 83.0,
-        vppMv: 205.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: Math.PI,
-        uDropV: 0.68,
-        dwellSec: 3.4,
-        simple: 'Hier am Kollektor (Messpunkt 1) liegt der Gleichstrom-Ruhewert bei +11,32 V. Warum so hoch? Weil nur ein kleiner Strom von ca. 83 µA fließt und an R18 nur 0,68 V von den 12 V hängen bleiben!',
-        tech: 'Am Emitter stellt sich U_E1 ≈ 0,75 V - 0,65 V = 0,10 V ein, was über R19 = 1,2 kΩ einen Ruhestrom von I_C1 ≈ 83 µA ergibt. Über R18 = 8,2 kΩ fallen damit nur ΔU_R18 = 83 µA · 8,2 kΩ ≈ 0,68 V ab; es bleiben U_C1 = 12,0 V - 0,68 V ≈ +11,32 V.',
-        apReason: 'Die 12,0 V von L+ teilen sich auf: Nur 0,68 V fallen an R18 ab (wegen I_C1 ≈ 83 µA), sodass am Knoten AP 1 ein hoher DC-Pegel von +11,32 V anliegt – ideal nahe der Schaltschwelle von V2.'
+        uDc: 7.70, iDcUa: 525.0, vppMv: 180.0,
+        noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 3.0,
+        biasType: 'Kollektor-Ruhepegel (L+)',
+        influenceFrom: { x: 312, y: 112, label: 'Arbeitswiderstand R18 (8,2 kΩ) an L+' },
+        influenceText: 'Einflusslinie von R18: An 8,2 kΩ fallen 4,30 V ab; am Kollektor / MP (1) liegen +7,70 V DC.',
+        simple: 'Nach V1 liegt am Messpunkt (1) ein Gleichstrom-Sockel von +7,70 V, weil von den 12 V nur 4,30 V an R18 hängen bleiben.',
+        tech: 'U_C1 = 12,0 V - (0,525 mA · 8,2 kΩ) ≈ +7,70 V DC.',
+        bias: 'Kollektor-Arbeitspunkt aus 12 V (L+) minus Spannungsabfall an R18.'
       },
       {
         id: 'r21',
-        label: '7. R21 (2,2 kΩ)',
-        short: 'R21',
+        short: '7. R21',
         x: 392, y: 202,
-        isAP: false,
-        title: '7. Basisvorwiderstand R21 (2,2 kΩ)',
-        statusDetail: 'Begrenzt den Strom in die Basis der PNP-Stufe V2 und koppelt den Sinus an.',
-        uDc: 11.35,
-        iDcUa: 1.0,
-        vppMv: 205.0,
-        noiseMv: 0.4,
-        waveMode: 'sine',
-        phaseRad: Math.PI,
-        uDropV: 0.65,
-        dwellSec: 2.2,
-        simple: 'R21 bremst den Strom in die Basis von V2, damit nichts überlastet wird und V2 sauber auf das verstärkte Sensorsignal reagieren kann.',
-        tech: 'R21 (2,2 kΩ) liegt zwischen Kollektor V1 und Basis V2. Im Ruhebereich nahe der Sperrgrenze von V2 (U_EB ≈ 0,65 V unter L+ = 12 V → U_B2 ≈ 11,35 V) fließt kaum Gleichstrom; unterschreitet die Welle die Schwelle, steuert V2 durch.',
-        apReason: 'Die Basis von V2 liegt über U_EB nahe L+ (12 V); R21 begrenzt den Basisstrom bei durchgesteuertem V2.'
+        uDc: 7.70, iDcUa: 525.0, vppMv: 180.0,
+        noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 2.2,
+        biasType: 'Kollektor-Ruhepegel (L+)',
+        influenceFrom: { x: 461, y: 274, label: 'Kondensator C20 (4,7 nF)' },
+        influenceText: 'Einflusslinie von C20 (4,7 nF): Wirkt hochfrequent glättend zwischen Basis- und Kollektorpfad von V2.',
+        simple: 'R21 führt das verstärkte Signal weiter zur nächsten Stufe V2.',
+        tech: 'Vorwiderstand R21 (2,2 kΩ) zur Ankopplung an die PNP-Stufe V2.',
+        bias: 'Übernimmt den Pegel von MP (1) (+7,70 V) und begrenzt den Basisstrom von V2.'
       },
       {
         id: 'v2',
-        label: '8. PNP V2 + C20',
-        short: 'V2+C20',
+        short: '8. V2 + C20',
         x: 504, y: 185,
-        isAP: false,
-        title: '8. Impulsformer V2 (PNP) mit Miller-Kondensator C20 (4,7 nF)',
-        statusDetail: 'Formt den Sinus in ein entstörtes Rechteck-/Trapezsignal um; C20 glättet die Flanken.',
-        uDc: 11.35,
-        iDcUa: 2.0,
-        vppMv: 11500.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: 0.0,
-        uDropV: 0.65,
-        dwellSec: 3.6,
-        simple: 'V2 arbeitet hier wie ein schneller Schalter: Sobald das Signal von V1 unter die Schwelle rutscht, schaltet V2 auf und macht aus der Welle einen kräftigen Impuls. Der Kondensator C20 rundet dabei die Ecken ab, damit es nicht zackt.',
-        tech: 'Der PNP-Transistor V2 wirkt als komparatorähnliche Schalt-/Impulsformerstufe. Der Kondensator C20 (4,7 nF) liegt als Miller-Kondensator zwischen Basis und Kollektor von V2 und dämpft zu steile Schaltflanken bzw. hochfrequente Störspitzen.',
-        apReason: 'Die PNP-Basis orientiert sich an L+ (12,0 V); durch die Schaltfunktion entsteht aus dem kleinen Sinus am Ausgang ein großer Impulshub (~11,5 Vss).'
+        uDc: 11.35, iDcUa: 1640.0, vppMv: 1200.0,
+        noiseMv: 0.0, phaseRad: 0.0, dwellSec: 3.4,
+        biasType: 'Schalt-/Schwellen-Vorspannung (PNP)',
+        influenceFrom: { x: 461, y: 274, label: 'Glättung durch C20 (4,7 nF)' },
+        influenceText: 'Einflusslinie von C20: Glättet Störungen und verrundet schnelle Übergänge.',
+        simple: 'V2 (ein PNP-Transistor) verstärkt das Signal weiter auf ca. 1,20 Vss als saubere Sinuskurve.',
+        tech: 'PNP-Stufe V2 mit C20 (4,7 nF) zur hochfrequenten Glättung; Sinus bleibt sauber ohne Eindellung.',
+        bias: 'Schwellen-Vorspannung am PNP-Emitter (L+ = 12 V): Basis liegt ca. 0,65 V unter L+ bei Durchsteuerung.'
       },
       {
-        id: 'ap2',
-        label: '9. AP 2 (MP 2)',
-        short: 'AP 2',
+        id: 'mp2',
+        short: '9. MP (2)',
         x: 504, y: 292,
-        isAP: true,
-        title: '9. Arbeitspunkt AP 2 (Kollektor V2 / Messpunkt 2)',
-        statusDetail: 'Ruhepegel 0,00 V (V2 gesperrt, I_C2 = 0 mA), im Impuls bis ~+11,8 V (I_C2 ≈ 1,44 mA).',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 11500.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: 0.0,
-        uDropV: 12.0,
-        dwellSec: 3.2,
-        simple: 'Solange der Impuls nicht aktiv ist, sperrt V2: Es fließt kein Strom durch R23 und am Kollektor liegen 0 V. Im Impuls schaltet V2 durch und zieht die Spannung fast auf 12 V hoch.',
-        tech: 'Da der Arbeitswiderstand R23 (8,2 kΩ) gegen Masse liegt und der Emitter von V2 an L+ (12,0 V) hängt, liegt der Kollektor im Ruhezustand (V2 gesperrt, I_C2 ≈ 0 mA) auf 0,00 V; beim Durchschalten fließt über R23 ein Strom von ca. 1,44 mA.',
-        apReason: 'In Ruhe sperrt V2 (I_C2 ≈ 0 mA), sodass an R23 keine Spannung abfällt (0,00 V). Beim Impuls schaltet V2 Richtung L+ durch.'
+        uDc: 11.80, iDcUa: 1640.0, vppMv: 1200.0,
+        noiseMv: 0.0, phaseRad: 0.0, dwellSec: 2.8,
+        biasType: 'Kollektor-Ruhepegel (L+)',
+        influenceFrom: { x: 504, y: 373, label: 'Massewiderstand R23 (8,2 kΩ)' },
+        influenceText: 'Einflusslinie von R23 (8,2 kΩ): Zieht den Knoten bei gesperrtem Transistor nach Masse, während V2 nach L+ steuert.',
+        simple: 'Am Messpunkt (2) liegt ein hoher Gleichspannungs-Sockel von +11,80 V.',
+        tech: 'Durch die PNP-Ansteuerung liegt der Gleichspannungspegel am Kollektor bei +11,80 V DC.',
+        bias: 'Hoher Kollektor-DC-Pegel durch PNP-Stufe V2 gegen L+.'
       },
       {
         id: 'c24',
-        label: '10. C24 (0,47 µF)',
-        short: 'C24',
+        short: '10. C24',
         x: 559, y: 274,
-        isAP: false,
-        title: '10. Koppelkondensator C24 (0,47 µF)',
-        statusDetail: 'Entfernt den Gleichanteil des Impulssignals vollständig (0,00 V DC nach C24).',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 11500.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: 0.0,
-        uDropV: 0.0,
-        dwellSec: 2.5,
-        simple: 'C24 schneidet den Gleichspannungsanteil ab, sodass das Impulssignal sauber um 0 V liegt und die nächste Stufe nicht aus dem Takt bringt.',
-        tech: 'C24 (0,47 µF) trennt galvanisch den Gleichanteil ab und koppelt die Impulsflanken kapazitiv auf den Basis-Spannungsteiler R26/R27 der Endstufe V3.',
-        apReason: 'Ein Koppelkondensator leitet keinen Gleichstrom – nach C24 beträgt der Gleichstrom 0,0 µA und der eigene DC-Sockel ist 0,00 V.'
+        uDc: 0.00, iDcUa: 0.0, vppMv: 1200.0,
+        noiseMv: 0.0, phaseRad: 0.0, dwellSec: 2.6,
+        biasType: 'DC-Trennung (0,00 V)',
+        influenceFrom: { x: 598, y: 174, label: 'Spannungsteiler R26 (220kΩ) / R27 (100kΩ)' },
+        influenceText: 'Einflusslinie zum Teiler R26/R27: C24 blockt die +11,80 V ab, bevor R26/R27 den neuen Arbeitspunkt setzt.',
+        simple: 'C24 schneidet die +11,80 V Gleichspannung ab – der Sockel geht auf 0,00 V zurück.',
+        tech: 'Koppelkondensator C24 (0,47 µF) trennt den DC-Sockel (+11,80 V) sauber ab.',
+        bias: 'Nach C24 gilt U_DC = 0,00 V und I_DC = 0,0 µA.'
       },
       {
-        id: 'div3',
-        label: '11. Teiler R26/R27',
-        short: 'R26/R27',
-        x: 598, y: 274,
-        isAP: true,
-        title: '11. Basis-Spannungsteiler R26 (220 kΩ) & R27 (100 kΩ)',
-        statusDetail: 'Stellt an der Basis von V3 fest +3,75 V DC bei nur 37,5 µA Querstrom ein.',
-        uDc: 3.75,
-        iDcUa: 0.7,
-        vppMv: 11500.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: 0.0,
-        uDropV: 8.25,
-        dwellSec: 3.0,
-        simple: 'R26 und R27 teilen die 12 V so auf, dass an der Basis von V3 immer +3,75 V anliegen – mit sehr kleinen Strömen, damit die Schaltung sparsam bleibt.',
-        tech: 'Teilerformel: U_B3 = 12,0 V · 100 kΩ / (220 kΩ + 100 kΩ) = +3,75 V. Der Querstrom beträgt I_q3 = 12,0 V / 320 kΩ = 37,5 µA; der Basisstrom I_B3 liegt bei ca. 0,7 µA.',
-        apReason: 'Von den 12,0 V (L+) fallen 8,25 V an R26 (220 kΩ) ab; am Teilerpunkt zu R27 (100 kΩ) stellen sich exakt +3,75 V DC ein.'
+        id: 'div3_mid',
+        short: '11. Teiler R26/R27',
+        x: 622, y: 274,
+        uDc: 3.75, iDcUa: 0.7, vppMv: 1200.0,
+        noiseMv: 0.0, phaseRad: 0.0, dwellSec: 3.0,
+        biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
+        influenceFrom: { x: 598, y: 274, label: 'Teiler R26 (220kΩ) / R27 (100kΩ) → +3,75 V' },
+        influenceText: 'Einflusslinie vom Teiler R26/R27: Stellt exakt +3,75 V Vorspannung für die Basis von V3 ein.',
+        simple: 'Zwischen Teiler R26/R27 und V3 stellt sich eine ruhige Vorspannung von +3,75 V ein.',
+        tech: 'U_B3 = 12,0 V · 100 kΩ / (220 kΩ + 100 kΩ) = +3,75 V DC (I_q3 = 37,5 µA).',
+        bias: 'Arbeitspunkt-Vorspannung für Endstufe V3 (+3,75 V).'
       },
       {
-        id: 'v3',
-        label: '12. Treiber V3',
-        short: 'V3',
-        x: 672, y: 274,
-        isAP: false,
-        title: '12. Pegel- & Treiberstufe V3 (NPN)',
-        statusDetail: 'Dämpft/begrenzt den großen Impuls mit v_u3 ≈ -0,255× auf ~2,90 Vss; DC ändert sich hier noch nicht.',
-        uDc: 3.75,
-        iDcUa: 141.0,
-        vppMv: 2900.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: Math.PI,
-        uDropV: 8.25,
-        dwellSec: 3.2,
-        simple: 'Hier wird der große Impuls nicht noch größer gemacht, sondern auf einen handlichen, sauberen Ausgangspegel von rund 2,9 V gebracht, damit nachfolgende Bauteile nicht übersteuert werden.',
-        tech: 'Da R29 (22 kΩ) im Emitter deutlich größer ist als R28 (5,6 kΩ) im Kollektor und kein Emitterkondensator vorhanden ist, wirkt eine starke Stromgegenkopplung (v_u3 ≈ -R28 / R29 ≈ -0,255). Das schützt vor Übersteuerung und liefert einen sauberen Treiberpegel.',
-        apReason: 'In V3 erfolgt die Pegel- und Impedanzanpassung; der Kollektor-Ruhewert wird am nächsten Punkt (AP 3) sichtbar.'
-      },
-      {
-        id: 'ap3',
-        label: '13. AP 3 (Kollektor V3)',
-        short: 'AP 3',
-        x: 712, y: 184,
-        isAP: true,
-        title: '13. Arbeitspunkt AP 3 (Kollektor V3)',
-        statusDetail: 'Kollektor-Ruhespannung liegt bei +11,21 V DC bei I_C3 ≈ 141 µA.',
-        uDc: 11.21,
-        iDcUa: 141.0,
-        vppMv: 2900.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: Math.PI,
-        uDropV: 0.79,
-        dwellSec: 3.0,
-        simple: 'Am Kollektor von V3 liegen im Ruhezustand +11,21 V. Grund: Am Emitter (R29 = 22 kΩ) fließen nur etwa 141 µA, und an R28 (5,6 kΩ) fallen davon nur 0,79 V von den 12 V ab.',
-        tech: 'Mit U_B3 = +3,75 V und U_BE ≈ 0,65 V ergibt sich U_E3 ≈ 3,10 V, also I_C3 ≈ 3,10 V / 22 kΩ ≈ 141 µA. Über R28 (5,6 kΩ) fallen ΔU_R28 = 141 µA · 5,6 kΩ ≈ 0,79 V ab; es bleiben U_C3 = 12,0 V - 0,79 V ≈ +11,21 V.',
-        apReason: 'Bei I_C3 ≈ 141 µA fallen an R28 nur 0,79 V der 12,0 V Versorgung ab – der Kollektor ruht daher bei +11,21 V DC.'
-      },
-      {
-        id: 'c28',
-        label: '14. C28 (2,2 µF)',
-        short: 'C28',
-        x: 748, y: 184,
-        isAP: false,
-        title: '14. Ausgangs-Koppelkondensator C28 (2,2 µF)',
-        statusDetail: 'Entfernt die +11,21 V Gleichspannung komplett – Ausgang liefert 0,00 V DC.',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 2900.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: Math.PI,
-        uDropV: 0.0,
-        dwellSec: 2.8,
-        simple: 'C28 am Ausgang sorgt dafür, dass nach dem Verstärker keine Gleichspannung (+11,21 V) mehr herauskommt – nur noch das saubere Signal rund um 0 V.',
-        tech: 'C28 (2,2 µF) blockt den Gleichspannungsanteil (+11,21 V) des Kollektors von V3 vollständig ab und entkoppelt den Ausgang galvanisch.',
-        apReason: 'Nach C28 fließt im Leerlauf kein Gleichstrom (0,0 µA), und der Gleichspannungs-Sockel ist auf 0,00 V zurückgesetzt.'
-      },
-      {
-        id: 'out',
-        label: '15. Ausgangssignal',
-        short: 'Ausgang',
+        id: 'v3_c28_out',
+        short: '12. V3 → C28 → Aus',
         x: 786, y: 184,
-        isAP: false,
-        title: '15. Aufbereitetes Ausgangssignal',
-        statusDetail: 'Entstörtes, pegelangepasstes Signal (~2,90 Vss) ohne Gleichspannungs-Sockel (0,00 V DC).',
-        uDc: 0.0,
-        iDcUa: 0.0,
-        vppMv: 2900.0,
-        noiseMv: 0.0,
-        waveMode: 'pulse',
-        phaseRad: Math.PI,
-        uDropV: 0.0,
-        dwellSec: 3.0,
-        simple: 'Am Ende kommt ein sauberes, gleichspannungsfreies Signal mit ca. 2,9 V Hub heraus – bereit für die Weiterverarbeitung.',
-        tech: 'Das Ausgangssignal ist entstört (C16, C20), galvanisch von den Arbeitspunkten getrennt (C18, C24, C28) und auf einen sauberen Pegel (~2,90 Vss, 0,00 V DC) gebracht.',
-        apReason: 'Kein DC-Offset am Ausgang (0,00 V DC), weil C28 den Gleichanteil der Endstufe vollständig sperrt.'
+        uDc: 0.00, iDcUa: 0.0, vppMv: 2800.0,
+        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 3.2,
+        biasType: 'Ausgang DC-frei (0,00 V)',
+        influenceFrom: { x: 712, y: 112, label: 'R28 (5,6 kΩ), R29 (22 kΩ) & C28 (2,2 µF)' },
+        influenceText: 'Einflusslinie von V3, R28/R29 & C28: Starke Gegenkopplung (v_u3 ≈ -0,255×) + C28 liefert sauberen Ausgang ohne DC-Sockel.',
+        simple: 'Am Ausgang kommt ein kräftiges, sauberes Sinussignal (~2,80 Vss) ohne Gleichspannung (0,00 V) heraus.',
+        tech: 'V3 arbeitet mit Gegenkopplung (R28 = 5,6 kΩ, R29 = 22 kΩ) und C28 (2,2 µF) blockt den Kollektor-DC-Anteil vollständig.',
+        bias: 'Ausgang ist durch C28 galvanisch DC-entkoppelt (0,00 V DC).'
       }
     ];
 
     const PATH_SEGMENTS = [
-      { from: 0, to: 1, pts: [[88, 365], [88, 322], [146, 322], [146, 342]], dur: 1.5 },
-      { from: 1, to: 2, pts: [[146, 342], [146, 322], [88, 322], [88, 274], [148, 274]], dur: 1.6 },
-      { from: 2, to: 3, pts: [[148, 274], [208, 274]], dur: 1.3 },
-      { from: 3, to: 4, pts: [[208, 274], [272, 274]], dur: 1.4 },
-      { from: 4, to: 5, pts: [[272, 274], [312, 274], [312, 202], [342, 202]], dur: 1.7 },
-      { from: 5, to: 6, pts: [[342, 202], [392, 202]], dur: 1.2 },
-      { from: 6, to: 7, pts: [[392, 202], [462, 202], [504, 185]], dur: 1.6 },
-      { from: 7, to: 8, pts: [[504, 185], [504, 292]], dur: 1.5 },
-      { from: 8, to: 9, pts: [[504, 292], [544, 292], [544, 274], [559, 274]], dur: 1.3 },
-      { from: 9, to: 10, pts: [[559, 274], [598, 274]], dur: 1.2 },
-      { from: 10, to: 11, pts: [[598, 274], [672, 274]], dur: 1.4 },
-      { from: 11, to: 12, pts: [[672, 274], [712, 274], [712, 184]], dur: 1.6 },
-      { from: 12, to: 13, pts: [[712, 184], [748, 184]], dur: 1.1 },
-      { from: 13, to: 14, pts: [[748, 184], [786, 184]], dur: 1.1 }
+      { from: 0, to: 1, pts: [[88, 365], [88, 322], [146, 322], [146, 342]], dur: 1.4 },
+      { from: 1, to: 2, pts: [[146, 342], [146, 322], [88, 322], [88, 274], [148, 274]], dur: 1.5 },
+      { from: 2, to: 3, pts: [[148, 274], [222, 274]], dur: 1.2 },
+      { from: 3, to: 4, pts: [[222, 274], [272, 274]], dur: 1.2 },
+      { from: 4, to: 5, pts: [[272, 274], [312, 274], [312, 202], [342, 202]], dur: 1.5 },
+      { from: 5, to: 6, pts: [[342, 202], [392, 202]], dur: 1.1 },
+      { from: 6, to: 7, pts: [[392, 202], [462, 202], [504, 185]], dur: 1.4 },
+      { from: 7, to: 8, pts: [[504, 185], [504, 292]], dur: 1.3 },
+      { from: 8, to: 9, pts: [[504, 292], [544, 292], [544, 274], [559, 274]], dur: 1.2 },
+      { from: 9, to: 10, pts: [[559, 274], [622, 274]], dur: 1.2 },
+      { from: 10, to: 11, pts: [[622, 274], [672, 274], [712, 274], [712, 184], [786, 184]], dur: 1.8 }
     ];
 
-    const TIMELINE_EVENTS = [];
+    const TIMELINE = [];
     let tCursor = 0;
     for (let i = 0; i < STATIONS.length; i++) {
-      const st = STATIONS[i];
-      TIMELINE_EVENTS.push({
-        type: 'dwell',
-        stationIndex: i,
-        start: tCursor,
-        end: tCursor + st.dwellSec,
-        x: st.x,
-        y: st.y
-      });
-      tCursor += st.dwellSec;
-
+      TIMELINE.push({ type: 'dwell', stationIdx: i, start: tCursor, end: tCursor + STATIONS[i].dwellSec });
+      tCursor += STATIONS[i].dwellSec;
       if (i < PATH_SEGMENTS.length) {
         const seg = PATH_SEGMENTS[i];
-        TIMELINE_EVENTS.push({
-          type: 'move',
-          segIndex: i,
-          fromIndex: seg.from,
-          toIndex: seg.to,
-          pts: seg.pts,
-          start: tCursor,
-          end: tCursor + seg.dur
-        });
+        TIMELINE.push({ type: 'move', segIdx: i, fromIdx: seg.from, toIdx: seg.to, pts: seg.pts, start: tCursor, end: tCursor + seg.dur });
         tCursor += seg.dur;
       }
     }
     const TOTAL_TIME = tCursor;
 
-    const modeFilmBtn = document.getElementById('modeFilmBtn');
-    const modeTourBtn = document.getElementById('modeTourBtn');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const restartBtn = document.getElementById('restartBtn');
-    const slider = document.getElementById('timelineSlider');
-    const stepCounter = document.getElementById('stepCounter');
-    const progressPct = document.getElementById('progressPct');
     const signalDot = document.getElementById('signalDot');
     const stationMarkers = document.getElementById('stationMarkers');
+    const influenceLayer = document.getElementById('influenceLayer');
     const stationChips = document.getElementById('stationChips');
-    const r15Slider = document.getElementById('r15Slider');
+    const slider = document.getElementById('timelineSlider');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const modeFilmBtn = document.getElementById('modeFilmBtn');
+    const modeTourBtn = document.getElementById('modeTourBtn');
 
     let isFilmMode = true;
     let isPlaying = true;
     let speed = 0.35;
     let currentTime = 0;
-    let selectedStationIdx = 0;
-    let r15Kohms = 3.15;
-    let lastFrameTs = null;
+    let lastTs = null;
 
-    function computeR15Values(r15) {
-      const ub1 = 12.0 * (r15 / (47.0 + r15));
-      const ue1 = Math.max(0.0, ub1 - 0.65);
-      const ic1Ma = ue1 / 1.2;
-      const uc1 = Math.max(0.2, 12.0 - ic1Ma * 8.2);
-      return {
-        ub1,
-        ic1Ua: ic1Ma * 1000.0,
-        uc1,
-        uDrop1: 12.0 - uc1
-      };
-    }
-
-    function applyR15ToStations() {
-      const calc = computeR15Values(r15Kohms);
-      document.getElementById('trimmerValText').textContent = r15Kohms.toFixed(2).replace('.', ',') + ' kΩ';
-      document.getElementById('ub1Val').textContent = calc.ub1.toFixed(2).replace('.', ',') + ' V';
-      document.getElementById('uc1Val').textContent = calc.uc1.toFixed(2).replace('.', ',') + ' V';
-
-      const div1 = STATIONS.find(s => s.id === 'div1');
-      const v1 = STATIONS.find(s => s.id === 'v1');
-      const ap1 = STATIONS.find(s => s.id === 'ap1');
-
-      div1.uDc = calc.ub1;
-      div1.uDropV = 12.0 - calc.ub1;
-
-      v1.uDc = calc.ub1;
-      v1.iDcUa = calc.ic1Ua;
-      v1.uDropV = 12.0 - calc.ub1;
-
-      ap1.uDc = calc.uc1;
-      ap1.iDcUa = calc.ic1Ua;
-      ap1.uDropV = calc.uDrop1;
-    }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
     function pointAlongPolyline(pts, t) {
-      let totalLen = 0;
+      let total = 0;
       const lens = [];
       for (let i = 0; i < pts.length - 1; i++) {
-        const dx = pts[i + 1][0] - pts[i][0];
-        const dy = pts[i + 1][1] - pts[i][1];
-        const d = Math.hypot(dx, dy);
+        const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
         lens.push(d);
-        totalLen += d;
+        total += d;
       }
-      if (totalLen === 0) return { x: pts[0][0], y: pts[0][1] };
-      let target = Math.max(0, Math.min(1, t)) * totalLen;
+      if (!total) return { x: pts[0][0], y: pts[0][1] };
+      let dist = Math.max(0, Math.min(1, t)) * total;
       for (let i = 0; i < lens.length; i++) {
-        if (target <= lens[i] || i === lens.length - 1) {
-          const ratio = lens[i] === 0 ? 0 : target / lens[i];
-          return {
-            x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * ratio,
-            y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * ratio
-          };
+        if (dist <= lens[i] || i === lens.length - 1) {
+          const r = lens[i] === 0 ? 0 : dist / lens[i];
+          return { x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r, y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r };
         }
-        target -= lens[i];
+        dist -= lens[i];
       }
       return { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] };
     }
 
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
-
-    function buildMarkersAndChips() {
+    function initUI() {
       stationMarkers.innerHTML = '';
       stationChips.innerHTML = '';
 
       STATIONS.forEach((st, idx) => {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.classList.add('station-hit');
-        g.addEventListener('click', () => {
-          selectStationDirectly(idx);
-        });
-
         const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         ring.setAttribute('cx', st.x);
         ring.setAttribute('cy', st.y);
-        ring.setAttribute('r', st.isAP ? '13' : '11');
-        ring.setAttribute('fill', st.isAP ? 'rgba(251, 191, 36, 0.16)' : 'rgba(56, 189, 248, 0.12)');
-        ring.setAttribute('stroke', st.isAP ? '#d97706' : '#0284c7');
+        ring.setAttribute('r', '11');
+        ring.setAttribute('fill', 'rgba(2, 132, 199, 0.14)');
+        ring.setAttribute('stroke', '#0284c7');
         ring.setAttribute('stroke-width', '1.6');
-        ring.classList.add('station-ring');
+        ring.style.cursor = 'pointer';
         ring.id = `ring-${idx}`;
-
-        g.appendChild(ring);
-        stationMarkers.appendChild(g);
+        ring.addEventListener('click', () => jumpToStation(idx));
+        stationMarkers.appendChild(ring);
 
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = 'chip' + (st.isAP ? ' ap-chip' : '');
+        chip.className = 'chip';
         chip.textContent = st.short;
         chip.id = `chip-${idx}`;
-        chip.addEventListener('click', () => {
-          selectStationDirectly(idx);
-        });
+        chip.addEventListener('click', () => jumpToStation(idx));
         stationChips.appendChild(chip);
       });
     }
 
-    function selectStationDirectly(idx) {
-      selectedStationIdx = idx;
-      const dwellEv = TIMELINE_EVENTS.find(e => e.type === 'dwell' && e.stationIndex === idx);
-      if (dwellEv) {
-        currentTime = dwellEv.end;
-      }
+    function jumpToStation(idx) {
+      const ev = TIMELINE.find(e => e.type === 'dwell' && e.stationIdx === idx);
+      if (ev) currentTime = ev.end;
       if (isFilmMode) {
         isPlaying = false;
         playPauseBtn.textContent = 'Weiter ▶';
       }
-      renderState();
+      render();
     }
 
-    function getInterpolatedStateAtTime(t) {
+    function getState(t) {
       const clamped = Math.max(0, Math.min(TOTAL_TIME, t));
-      const ev = TIMELINE_EVENTS.find(e => clamped >= e.start && clamped <= e.end) || TIMELINE_EVENTS[TIMELINE_EVENTS.length - 1];
+      const ev = TIMELINE.find(e => clamped >= e.start && clamped <= e.end) || TIMELINE[TIMELINE.length - 1];
 
       if (ev.type === 'dwell') {
-        const st = STATIONS[ev.stationIndex];
-        const prevSt = ev.stationIndex > 0 ? STATIONS[ev.stationIndex - 1] : st;
+        const st = STATIONS[ev.stationIdx];
+        const prev = ev.stationIdx > 0 ? STATIONS[ev.stationIdx - 1] : st;
         const p = Math.min(1, Math.max(0, (clamped - ev.start) / Math.max(0.001, ev.end - ev.start)));
-
         return {
-          x: st.x,
-          y: st.y,
-          stationIdx: ev.stationIndex,
-          isMoving: false,
-          dwellProgress: p,
-          uDc: lerp(prevSt.uDc, st.uDc, p),
-          iDcUa: lerp(prevSt.iDcUa, st.iDcUa, p),
-          vppMv: lerp(prevSt.vppMv, st.vppMv, p),
-          noiseMv: lerp(prevSt.noiseMv, st.noiseMv, p),
-          uDropV: lerp(prevSt.uDropV, st.uDropV, p),
-          waveMode: p < 0.5 ? prevSt.waveMode : st.waveMode,
-          pulseBlend: st.waveMode === 'pulse' ? p : (prevSt.waveMode === 'pulse' ? 1 - p : 0),
+          x: st.x, y: st.y, idx: ev.stationIdx, isMoving: false, p,
+          uDc: lerp(prev.uDc, st.uDc, p),
+          iDcUa: lerp(prev.iDcUa, st.iDcUa, p),
+          vppMv: lerp(prev.vppMv, st.vppMv, p),
+          noiseMv: lerp(prev.noiseMv, st.noiseMv, p),
           phaseRad: st.phaseRad
         };
       } else {
-        const st = STATIONS[ev.fromIndex];
+        const st = STATIONS[ev.fromIdx];
         const ratio = (clamped - ev.start) / Math.max(0.001, ev.end - ev.start);
         const pos = pointAlongPolyline(ev.pts, ratio);
         return {
-          x: pos.x,
-          y: pos.y,
-          stationIdx: ev.fromIndex,
-          isMoving: true,
-          dwellProgress: 1,
-          uDc: st.uDc,
-          iDcUa: st.iDcUa,
-          vppMv: st.vppMv,
-          noiseMv: st.noiseMv,
-          uDropV: st.uDropV,
-          waveMode: st.waveMode,
-          pulseBlend: st.waveMode === 'pulse' ? 1 : 0,
-          phaseRad: st.phaseRad
+          x: pos.x, y: pos.y, idx: ev.fromIdx, isMoving: true, p: 1,
+          uDc: st.uDc, iDcUa: st.iDcUa, vppMv: st.vppMv, noiseMv: st.noiseMv, phaseRad: st.phaseRad
         };
       }
     }
 
-    function formatCurrent(ua) {
-      if (Math.abs(ua) >= 1000) {
-        return (ua / 1000).toFixed(2).replace('.', ',') + ' mA';
-      }
-      return ua.toFixed(1).replace('.', ',') + ' µA';
-    }
+    function drawInfluenceLine(state, st) {
+      influenceLayer.innerHTML = '';
+      if (!st.influenceFrom) return;
 
-    function formatVpp(mv) {
-      if (mv >= 1000) {
-        return (mv / 1000).toFixed(2).replace('.', ',') + ' Vss';
-      }
-      return mv.toFixed(1).replace('.', ',') + ' mVss';
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', st.influenceFrom.x);
+      line.setAttribute('y1', st.influenceFrom.y);
+      line.setAttribute('x2', state.x);
+      line.setAttribute('y2', state.y);
+      line.setAttribute('stroke', '#ef4444');
+      line.setAttribute('stroke-width', '2.5');
+      line.setAttribute('stroke-dasharray', '6 4');
+      influenceLayer.appendChild(line);
+
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', st.influenceFrom.x);
+      dot.setAttribute('cy', st.influenceFrom.y);
+      dot.setAttribute('r', '5.5');
+      dot.setAttribute('fill', '#ef4444');
+      influenceLayer.appendChild(dot);
     }
 
     function drawScope(state) {
@@ -1436,41 +892,40 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Raster
       ctx.strokeStyle = '#18243b';
       ctx.lineWidth = 1;
-      for (let gx = 0; gx <= w; gx += 40) {
-        ctx.beginPath();
-        ctx.moveTo(gx, 0);
-        ctx.lineTo(gx, h);
-        ctx.stroke();
+      for (let gx = 0; gx <= w; gx += 45) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
       }
-      for (let gy = 0; gy <= h; gy += 39) {
-        ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(w, gy);
-        ctx.stroke();
+      for (let gy = 0; gy <= h; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      // Mittellinie 0 V AC
-      const midY = h * 0.56;
+      // 0-V-Masse-Referenzlinie
+      const baseZeroY = h * 0.72;
       ctx.strokeStyle = '#334155';
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(0, midY);
-      ctx.lineTo(w, midY);
+      ctx.moveTo(0, baseZeroY);
+      ctx.lineTo(w, baseZeroY);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // DC-Sockel-Verschiebung im Oszilloskop
-      const dcShiftPx = -(state.uDc / 12.0) * 44;
+      // DC-Sockel-Linie im Oszilloskop (0..12 V -> nach oben)
+      const dcLineY = baseZeroY - (state.uDc / 12.0) * 110;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, dcLineY);
+      ctx.lineTo(w, dcLineY);
+      ctx.stroke();
 
-      // Sichtbare Amplitude
+      // Reiner Sinus (kein tanh -> keine Eindellung!)
       let ampPx;
-      if (state.vppMv <= 400) {
-        ampPx = 12 + (state.vppMv / 400) * 28;
+      if (state.vppMv <= 300) {
+        ampPx = 12 + (state.vppMv / 300) * 28;
       } else {
-        ampPx = 42 + Math.min(40, ((state.vppMv - 400) / 11100) * 40);
+        ampPx = 42 + Math.min(48, ((state.vppMv - 300) / 2500) * 48);
       }
 
       const noisePx = (state.noiseMv / 4.0) * 4.5;
@@ -1480,46 +935,50 @@
       ctx.lineWidth = 2.6;
       ctx.beginPath();
 
-      // Exakt 2 volle Perioden (cycles = 2.0) und einheitliches Vorzeichen (dir) auf beiden Kurvenanteilen
       const cycles = 2.0;
-      for (let px = 12; px <= w - 12; px++) {
-        const normX = (px - 12) / (w - 24);
+      for (let px = 14; px <= w - 14; px++) {
+        const normX = (px - 14) / (w - 28);
         const theta = normX * Math.PI * 2 * cycles;
-
-        const baseSin = Math.sin(theta) * dir;
-        const sineVal = baseSin;
-        const pulseVal = Math.tanh(baseSin * 3.8);
-
-        const shapeVal = lerp(sineVal, pulseVal, state.pulseBlend);
-        const fineRipple = Math.sin(theta * 11) * noisePx;
-
-        const y = midY + dcShiftPx - shapeVal * ampPx + fineRipple;
-        if (px === 12) ctx.moveTo(px, y);
+        const pureSine = Math.sin(theta) * dir;
+        const ripple = Math.sin(theta * 12) * noisePx;
+        const y = dcLineY - pureSine * ampPx + ripple;
+        if (px === 14) ctx.moveTo(px, y);
         else ctx.lineTo(px, y);
       }
       ctx.stroke();
 
-      ctx.fillStyle = '#93a6c7';
+      ctx.fillStyle = '#fbbf24';
       ctx.font = '12px system-ui, sans-serif';
-      ctx.fillText(`U_DC Sockel: +${state.uDc.toFixed(2).replace('.', ',')} V`, 14, 20);
+      ctx.fillText(`DC-Sockel: +${state.uDc.toFixed(2).replace('.', ',')} V`, 14, 20);
+      ctx.fillStyle = '#93a6c7';
+      ctx.fillText(`0 V Masse`, w - 76, baseZeroY - 5);
     }
 
-    function renderState() {
-      const state = getInterpolatedStateAtTime(currentTime);
-      const st = STATIONS[state.stationIdx];
+    function fmtCurrent(ua) {
+      return Math.abs(ua) >= 1000 ? (ua / 1000).toFixed(2).replace('.', ',') + ' mA' : ua.toFixed(1).replace('.', ',') + ' µA';
+    }
+
+    function fmtVpp(mv) {
+      return mv >= 1000 ? (mv / 1000).toFixed(2).replace('.', ',') + ' Vss' : mv.toFixed(1).replace('.', ',') + ' mVss';
+    }
+
+    function render() {
+      const state = getState(currentTime);
+      const st = STATIONS[state.idx];
 
       signalDot.setAttribute('cx', state.x.toFixed(1));
       signalDot.setAttribute('cy', state.y.toFixed(1));
+      drawInfluenceLine(state, st);
 
       STATIONS.forEach((_, i) => {
         const ring = document.getElementById(`ring-${i}`);
         const chip = document.getElementById(`chip-${i}`);
-        if (i === state.stationIdx) {
-          ring.setAttribute('stroke', st.isAP ? '#f59e0b' : '#0284c7');
-          ring.setAttribute('stroke-width', '3.2');
+        if (i === state.idx) {
+          ring.setAttribute('stroke', '#ef4444');
+          ring.setAttribute('stroke-width', '3');
           chip.classList.add('active');
         } else {
-          ring.setAttribute('stroke', STATIONS[i].isAP ? '#d97706' : '#0284c7');
+          ring.setAttribute('stroke', '#0284c7');
           ring.setAttribute('stroke-width', '1.6');
           chip.classList.remove('active');
         }
@@ -1528,121 +987,77 @@
       const pct = Math.round((currentTime / TOTAL_TIME) * 100);
       slider.value = Math.round((currentTime / TOTAL_TIME) * 1000);
       progressPct.textContent = pct + '%';
-      stepCounter.textContent = `Station ${state.stationIdx + 1} / ${STATIONS.length}`;
+      document.getElementById('stepCounter').textContent = `Station ${state.idx + 1} / ${STATIONS.length}`;
 
-      document.getElementById('statusTitle').textContent = st.title;
-      document.getElementById('statusDetail').textContent = st.statusDetail;
+      document.getElementById('statusTitle').textContent = st.short + ' – ' + st.biasType;
+      document.getElementById('statusDetail').textContent = st.influenceText;
+      document.getElementById('dwellIndicator').textContent = state.isMoving ? 'Direkte Fahrt' : `Wirkung ${Math.round(state.p * 100)}%`;
+      document.getElementById('influenceText').textContent = st.influenceText;
 
-      const dwellInd = document.getElementById('dwellIndicator');
-      if (state.isMoving) {
-        dwellInd.textContent = 'Fahrt auf Leitung (konstant)';
-        dwellInd.className = 'badge';
-      } else {
-        const pPct = Math.round(state.dwellProgress * 100);
-        dwellInd.textContent = st.isAP ? `Arbeitspunkt ${pPct}%` : `Wirkung am Bauteil ${pPct}%`;
-        dwellInd.className = st.isAP ? 'badge amber' : 'badge green';
-      }
-
-      const fillPct = Math.max(0, Math.min(100, (state.uDc / 12.0) * 100));
-      document.getElementById('dcBarFill').style.height = fillPct.toFixed(1) + '%';
-      document.getElementById('dcBarVal').textContent = state.uDc.toFixed(2).replace('.', ',') + ' V';
-      document.getElementById('dcDropVal').textContent = 'ΔU_R: ' + state.uDropV.toFixed(2).replace('.', ',') + ' V';
-
-      document.getElementById('mUdc').textContent = state.uDc.toFixed(2).replace('.', ',') + ' V';
-      document.getElementById('mIdc').textContent = formatCurrent(state.iDcUa);
-      document.getElementById('mVac').textContent = formatVpp(state.vppMv);
+      document.getElementById('mUdc').textContent = '+' + state.uDc.toFixed(2).replace('.', ',') + ' V';
+      document.getElementById('mIdc').textContent = fmtCurrent(state.iDcUa);
+      document.getElementById('mVac').textContent = fmtVpp(state.vppMv);
       document.getElementById('mNoise').textContent = '±' + state.noiseMv.toFixed(1).replace('.', ',') + ' mV';
 
-      const waveBadge = document.getElementById('waveTypeBadge');
-      if (state.pulseBlend > 0.5) {
-        waveBadge.textContent = 'Entstörter Impuls (Miller C20)';
-        waveBadge.className = 'badge amber';
-      } else {
-        waveBadge.textContent = state.noiseMv > 1.0 ? 'Sinus + leichte Störung' : 'Sauberer Sinus';
-        waveBadge.className = 'badge green';
-      }
-
-      document.getElementById('stationKindBadge').textContent = st.isAP ? 'Arbeitspunkt (DC / L+)' : 'Bauteil / Stufe';
-      document.getElementById('stationKindBadge').className = st.isAP ? 'badge amber' : 'badge';
-      document.getElementById('expTitle').textContent = st.title;
+      document.getElementById('biasTypeBadge').textContent = st.biasType;
+      document.getElementById('expTitle').textContent = st.short;
       document.getElementById('expSimple').textContent = st.simple;
       document.getElementById('expTech').textContent = st.tech;
-      document.getElementById('expApReason').textContent = st.apReason;
+      document.getElementById('expBias').textContent = st.bias;
 
       drawScope(state);
     }
 
-    function tick(ts) {
-      if (lastFrameTs !== null && isFilmMode && isPlaying) {
-        const dtSec = Math.min(0.1, (ts - lastFrameTs) / 1000);
-        currentTime += dtSec * speed;
-        if (currentTime >= TOTAL_TIME) {
-          currentTime = 0;
-        }
+    function loop(ts) {
+      if (lastTs !== null && isFilmMode && isPlaying) {
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        currentTime += dt * speed;
+        if (currentTime >= TOTAL_TIME) currentTime = 0;
       }
-      lastFrameTs = ts;
-      renderState();
-      requestAnimationFrame(tick);
+      lastTs = ts;
+      render();
+      requestAnimationFrame(loop);
     }
 
     modeFilmBtn.addEventListener('click', () => {
-      isFilmMode = true;
-      isPlaying = true;
-      playPauseBtn.textContent = 'Pause';
-      modeFilmBtn.classList.add('active');
-      modeTourBtn.classList.remove('active');
+      isFilmMode = true; isPlaying = true; playPauseBtn.textContent = 'Pause';
+      modeFilmBtn.classList.add('active'); modeTourBtn.classList.remove('active');
       document.getElementById('phaseBadge').textContent = 'Film läuft';
-      document.getElementById('phaseBadge').className = 'badge green';
     });
 
     modeTourBtn.addEventListener('click', () => {
-      isFilmMode = false;
-      isPlaying = false;
-      playPauseBtn.textContent = 'Film starten';
-      modeTourBtn.classList.add('active');
-      modeTourBtn.classList.remove('active');
-      document.getElementById('phaseBadge').textContent = 'Stationen durchklicken';
-      document.getElementById('phaseBadge').className = 'badge amber';
+      isFilmMode = false; isPlaying = false; playPauseBtn.textContent = 'Film starten';
+      modeTourBtn.classList.add('active'); modeFilmBtn.classList.remove('active');
+      document.getElementById('phaseBadge').textContent = 'Durchklicken';
     });
 
     playPauseBtn.addEventListener('click', () => {
       if (!isFilmMode) {
-        isFilmMode = true;
-        modeFilmBtn.classList.add('active');
-        modeTourBtn.classList.remove('active');
+        isFilmMode = true; modeFilmBtn.classList.add('active'); modeTourBtn.classList.remove('active');
         document.getElementById('phaseBadge').textContent = 'Film läuft';
-        document.getElementById('phaseBadge').className = 'badge green';
       }
       isPlaying = !isPlaying;
       playPauseBtn.textContent = isPlaying ? 'Pause' : 'Weiter ▶';
     });
 
-    prevBtn.addEventListener('click', () => {
-      const state = getInterpolatedStateAtTime(currentTime);
-      const prevIdx = Math.max(0, state.stationIdx - 1);
-      selectStationDirectly(prevIdx);
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      const s = getState(currentTime);
+      jumpToStation(Math.max(0, s.idx - 1));
     });
 
-    nextBtn.addEventListener('click', () => {
-      const state = getInterpolatedStateAtTime(currentTime);
-      const nextIdx = Math.min(STATIONS.length - 1, state.stationIdx + 1);
-      selectStationDirectly(nextIdx);
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const s = getState(currentTime);
+      jumpToStation(Math.min(STATIONS.length - 1, s.idx + 1));
     });
 
-    restartBtn.addEventListener('click', () => {
-      currentTime = 0;
-      isFilmMode = true;
-      isPlaying = true;
-      playPauseBtn.textContent = 'Pause';
-      modeFilmBtn.classList.add('active');
-      modeTourBtn.classList.remove('active');
-      renderState();
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      currentTime = 0; isFilmMode = true; isPlaying = true; playPauseBtn.textContent = 'Pause';
+      render();
     });
 
     slider.addEventListener('input', () => {
-      const ratio = Number(slider.value) / 1000;
-      currentTime = ratio * TOTAL_TIME;
-      renderState();
+      currentTime = (Number(slider.value) / 1000) * TOTAL_TIME;
+      render();
     });
 
     document.querySelectorAll('.speed-btn').forEach(btn => {
@@ -1653,16 +1068,9 @@
       });
     });
 
-    r15Slider.addEventListener('input', () => {
-      r15Kohms = parseFloat(r15Slider.value);
-      applyR15ToStations();
-      renderState();
-    });
-
-    buildMarkersAndChips();
-    applyR15ToStations();
-    renderState();
-    requestAnimationFrame(tick);
+    initUI();
+    render();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
