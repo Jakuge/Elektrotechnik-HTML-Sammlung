@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPN-Transistor (n - p - n+) & Synchronisiertes 3-Zonen-Wasser-Flussbett</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom Range Sliders */
+    input[type="range"].ube-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, 
+        #f43f5e 0%, 
+        #f59e0b 45.45%, 
+        #38bdf8 77.27%, 
+        #10b981 100%
+      );
+      outline: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    input[type="range"].uce-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, 
+        #475569 0%, 
+        #8b5cf6 40%, 
+        #06b6d4 80%, 
+        #10b981 100%
+      );
+      outline: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), 0 2px 6px rgba(0,0,0,0.6);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(0.95);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+      cursor: grab;
+    }
+    .panel-glass {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.65);
+    }
+    .btn-eng {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-eng:hover {
+      transform: translateY(-1px);
+    }
+    .btn-eng:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 p-2 sm:p-4 md:p-5 select-none">
+
+  <div class="max-w-7xl mx-auto space-y-3.5">
+
+    <!-- HEADER -->
+    <header class="panel-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-t border-slate-700/80">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-lg">🎛️</span>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-sky-200 to-emerald-300 bg-clip-text text-transparent">
+            NPN-Transistor (n – p – n⁺) &amp; Synchronisiertes 3-Zonen-Wasser-Flussbett
+          </h1>
+        </div>
+        <p class="text-xs text-slate-400 mt-1">
+          Flussrichtung Rechts (Emitter n⁺) ➔ Mitte (schmale Basis p) ➔ Links (Kollektor n): Echte Loch-Entstehung (I<sub>B</sub>), ~5% Rekombination &amp; ~95% Kollektor-Durchschuss (I<sub>C</sub>)
+        </p>
+      </div>
+
+      <!-- Status Pill -->
+      <div class="flex items-center gap-3 bg-slate-900/95 border border-slate-700/80 px-4 py-2 rounded-xl self-start lg:self-auto shrink-0">
+        <span id="statusDot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24]"></span>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Transistor-Betriebszustand</div>
+          <div id="statusHeadline" class="text-xs sm:text-sm font-bold text-amber-300">Sperrzustand / Bereit (BC-Sperrschicht groß, BE geschlossen)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. TOP CONTROL BAR (2 Sliders + Genesis Button + Presets + Live Telemetry) -->
+    <section class="panel-glass rounded-2xl p-4 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Left 8 Cols: Sliders & Preset Buttons -->
+        <div class="lg:col-span-8 flex flex-col justify-between space-y-4">
+
+          <!-- Two Sliders Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- SLIDER 1: U_BE (Steuerspannung Basis-Emitter) -->
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="sliderUBE" class="text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-1.5">
+                  <span>1. Steuerspannung <span class="mono text-white">U<sub>BE</sub></span> (Rechts/Mitte)</span>
+                </label>
+                <span id="badgeUBEState" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  Schwellenbereich (0,00 V)
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-tight">
+                Kippt die rechte Emitter-Rinne &amp; steuert die <strong>BE-Sperrschicht</strong> (ab +0,70 V strömen Elektronen in die Basis).
+              </p>
+              <div class="pt-1 pb-3 relative">
+                <input id="sliderUBE" type="range" min="-1.00" max="1.20" step="0.05" value="0.00" class="ube-slider" />
+                <div class="relative w-full h-4 mt-1 text-[10px] mono text-slate-400">
+                  <button type="button" onclick="setUBE(-1.0)" class="absolute left-0 hover:text-rose-400">-1,0V</button>
+                  <button type="button" onclick="setUBE(0.0)" class="absolute left-[45.45%] -translate-x-1/2 text-amber-300 font-bold hover:text-amber-200">0,0V</button>
+                  <button type="button" onclick="setUBE(0.70)" class="absolute left-[77.27%] -translate-x-1/2 text-sky-300 font-bold hover:text-sky-200">+0,7V (Schwelle)</button>
+                  <button type="button" onclick="setUBE(1.20)" class="absolute right-0 text-emerald-400 font-bold hover:text-emerald-300">+1,2V</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDER 2: U_CE (Hauptspannung Kollektor-Emitter) -->
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="sliderUCE" class="text-xs sm:text-sm font-bold text-cyan-300 flex items-center gap-1.5">
+                  <span>2. Kollektorspannung <span class="mono text-white">U<sub>CE</sub></span> (Links)</span>
+                </label>
+                <span id="badgeUCEState" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                  Starker Sog (+3,0 V)
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-tight">
+                Kippt den linken <strong>Kollektor-Steilhang</strong> nach unten &amp; verbreitert die <strong>BC-Sperrschicht</strong> (zieht Elektronen durch).
+              </p>
+              <div class="pt-1 pb-3 relative">
+                <input id="sliderUCE" type="range" min="0.0" max="5.0" step="0.1" value="3.0" class="uce-slider" />
+                <div class="relative w-full h-4 mt-1 text-[10px] mono text-slate-400">
+                  <button type="button" onclick="setUCE(0.0)" class="absolute left-0 text-amber-300 font-bold hover:text-amber-200">0,0V (Flach)</button>
+                  <button type="button" onclick="setUCE(1.5)" class="absolute left-[30%] -translate-x-1/2 hover:text-cyan-300">1,5V</button>
+                  <button type="button" onclick="setUCE(3.5)" class="absolute left-[70%] -translate-x-1/2 text-purple-300 font-bold hover:text-purple-200">3,5V (Steil)</button>
+                  <button type="button" onclick="setUCE(5.0)" class="absolute right-0 text-emerald-400 font-bold hover:text-emerald-300">+5,0V (Max)</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Action & Preset Buttons Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+            <button
+              type="button"
+              onclick="startGenesisAnimation()"
+              class="btn-eng flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-purple-600/90 to-indigo-600/90 hover:from-purple-500 hover:to-indigo-500 text-white border border-purple-400/50 shadow-[0_0_20px_rgba(147,51,234,0.35)]"
+            >
+              <span class="text-base">⚡</span>
+              <span class="text-left leading-tight">Urzustand ➔ Gleichgewicht<br><span class="text-[10px] font-normal text-purple-200">(Beide Sperrschichten aufbauen)</span></span>
+            </button>
+
+            <button
+              type="button"
+              onclick="applyPreset(0.0, 0.0)"
+              class="btn-eng flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs bg-slate-800/90 hover:bg-slate-700 text-amber-200 border border-amber-500/40"
+            >
+              <span>⚖️</span>
+              <span class="text-left leading-tight">Gleichgewicht<br><span class="text-[10px] font-normal text-slate-400">U<sub>BE</sub>=0V | U<sub>CE</sub>=0V</span></span>
+            </button>
+
+            <button
+              type="button"
+              onclick="applyPreset(0.0, 3.5)"
+              class="btn-eng flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs bg-rose-950/80 hover:bg-rose-900/80 text-rose-200 border border-rose-500/40"
+            >
+              <span>🔒</span>
+              <span class="text-left leading-tight">Sperrzustand / Bereit<br><span class="text-[10px] font-normal text-rose-300/80">U<sub>BE</sub>=0V | U<sub>CE</sub>=3,5V</span></span>
+            </button>
+
+            <button
+              type="button"
+              onclick="applyPreset(0.85, 3.5)"
+              class="btn-eng flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs bg-emerald-950/85 hover:bg-emerald-900/85 text-emerald-200 border border-emerald-500/50 shadow-[0_0_16px_rgba(16,185,129,0.25)]"
+            >
+              <span>🚀</span>
+              <span class="text-left leading-tight">Verstärkerbetrieb aktiv<br><span class="text-[10px] font-normal text-emerald-300/90">U<sub>BE</sub>=0,85V | U<sub>CE</sub>=3,5V</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Telemetry Readouts + Live Physics Explanation -->
+        <div class="lg:col-span-4 bg-slate-900/90 p-3.5 rounded-xl border border-slate-700/80 flex flex-col justify-between space-y-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
+            <!-- U_BE & I_B -->
+            <div class="bg-slate-950/85 p-2.5 rounded-lg border border-slate-800">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Basis-Steuerung</div>
+              <div class="flex items-baseline justify-between mt-0.5">
+                <span id="readoutUBE" class="mono text-base font-bold text-rose-300">0,00 V</span>
+                <span id="readoutIB" class="mono text-sm font-bold text-amber-300">I<sub>B</sub>: 0,0 mA</span>
+              </div>
+              <div id="readoutWidthBE" class="text-[10px] text-slate-400 mt-0.5">BE-Sperrschicht: 50%</div>
+            </div>
+
+            <!-- U_CE & I_C -->
+            <div class="bg-slate-950/85 p-2.5 rounded-lg border border-slate-800">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Kollektor-Lastkreis</div>
+              <div class="flex items-baseline justify-between mt-0.5">
+                <span id="readoutUCE" class="mono text-base font-bold text-cyan-300">+3,0 V</span>
+                <span id="readoutIC" class="mono text-sm font-bold text-emerald-400">I<sub>C</sub>: 0,0 mA</span>
+              </div>
+              <div id="readoutWidthBC" class="text-[10px] text-slate-400 mt-0.5">BC-Sperrschicht: 82%</div>
+            </div>
+          </div>
+
+          <!-- Ratio & Beta Bar -->
+          <div class="bg-slate-950/90 px-3 py-2 rounded-lg border border-slate-800/90 flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-medium">Aufteilung in p-Basis:</span>
+            <span id="readoutSplit" class="mono font-bold text-sky-300">~5% Rekombination (I<sub>B</sub>) | ~95% Durchschuss (I<sub>C</sub>)</span>
+          </div>
+
+          <!-- Dynamic Didactic Explanation -->
+          <div class="bg-slate-950/90 px-3 py-2.5 rounded-lg border border-slate-800/90 flex items-start gap-2">
+            <span class="text-cyan-400 text-sm mt-0.5">💡</span>
+            <p id="livePhysicsText" class="text-[11.5px] text-slate-300 leading-relaxed">
+              Im <strong>Sperrzustand (U<sub>BE</sub> = 0 V, U<sub>CE</sub> = 3,0 V)</strong> zieht der Pluspol am Kollektor die linke <strong>BC-Sperrschicht weit auf</strong> (im Wasserbett ein steiler, trockener Abhang). Weil rechts die <strong>BE-Sperrschicht</strong> den Emitter noch blockiert, fließt kein Strom.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. DUAL SIMULATION VIEWPORT (NPN Crystal Top + Sync Bridge + 3-Zone Water Riverbed Bottom) -->
+    <section class="panel-glass rounded-2xl p-3 sm:p-4 space-y-2.5 relative overflow-hidden">
+
+      <!-- Legend Top -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 pb-1.5 border-b border-slate-800 text-xs">
+        <div class="flex items-center gap-2 font-bold text-slate-200">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          <span>OBEN: NPN-Kristallgitter (Links: Kollektor [n] | Mitte: schmale Basis [p] | Rechts: Emitter [n⁺])</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+          <span class="flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-[9px] shadow-[0_0_8px_#22d3ee]">-</span>
+            <span>Freies Elektron (e⁻)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-dashed border-rose-400 bg-rose-500/10 shadow-[0_0_6px_#f43f5e]"></span>
+            <span>Offenes Loch (in p-Basis)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-rose-950 border border-rose-500/60 text-rose-300 font-bold text-[10px]">⊖</span>
+            <span>Akzeptor-Ion (besetztes Loch)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-sky-950 border border-sky-500/60 text-sky-300 font-bold text-[10px]">⊕</span>
+            <span>Donator-Ion (n / n⁺)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span>
+            <span>Rekombination (~5% I<sub>B</sub>) vs. E-Feld-Durchschuss (~95% I<sub>C</sub>)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Unified Responsive Canvas (Renders both vertically synchronized simulations) -->
+      <div class="relative w-full rounded-xl overflow-hidden bg-[#040710] border border-slate-800 shadow-inner">
+        <canvas id="transistorCanvas" class="block w-full h-[720px] sm:h-[770px]"></canvas>
+      </div>
+
+      <!-- 3-Column Analogy Explanation Footer -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1 text-xs">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="text-lg">🌊</span>
+          <div>
+            <div class="font-bold text-emerald-300">Links: Kollektor-Steilhang (gesteuert durch U<sub>CE</sub>)</div>
+            <p class="text-slate-400 text-[11px] mt-0.5">
+              Je höher <strong>U<sub>CE</sub></strong>, desto steiler kippt die linke Rutsche nach unten und desto breiter wird die <strong>BC-Sperrschicht</strong>. Solange rechts kein Wasser über die Basis-Schwelle kommt, liegt dieser Steilhang trocken. Sobald Wasser die Kante erreicht, schießt es als Sturzbach (95% I<sub>C</sub>) hinab!
+            </p>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="text-lg">🕳️</span>
+          <div>
+            <div class="font-bold text-rose-300">Mitte: Schmale Basis-Kammer &amp; Sicker-Abfluss (I<sub>B</sub>)</div>
+            <p class="text-slate-400 text-[11px] mt-0.5">
+              Am unteren Basis-Pluspol werden gebundene Elektronen abgesaugt ➔ <strong>neue Löcher entstehen</strong> und wandern nach oben. Nur ~5% der einströmenden Emitter-Elektronen fallen in diese Löcher (bzw. tropfen im Wasserbett durch das kleine Bodenrohr I<sub>B</sub> ab).
+            </p>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="text-lg">💧</span>
+          <div>
+            <div class="font-bold text-cyan-300">Rechts: Emitter-Quellrinne (gesteuert durch U<sub>BE</sub>)</div>
+            <p class="text-slate-400 text-[11px] mt-0.5">
+              Rechts liefert der stark dotierte <strong>n⁺-Emitter</strong> dauerhaft neue Elektronen (Wasserquelle). Ab <strong>U<sub>BE</sub> &ge; 0,7 V</strong> kippt die rechte Rinne nach links über die 0,7-V-Schwelle: Die <strong>BE-Sperrschicht</strong> verschwindet und flutet die schmale Basis.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    /***************************************************************************
+     * INTERAKTIVE DUAL-SIMULATION: NPN-TRANSISTOR (n - p - n+) &
+     * SYNCHRONISIERTES 3-ZONEN-WASSER-FLUSSBETT
+     *
+     * Horizontale Anordnung (passend zur Dioden-Simulation von Rechts nach Links):
+     * - Rechts (Cols 8..13):  Emitter (n+, stark dotiert, Minuspol / GND)
+     * - Mitte  (Cols 6..7):   Schmale Basis (p, schwach dotiert, Steueranschluss +U_BE unten)
+     * - Links  (Cols 0..5):   Kollektor (n, normal dotiert, Pluspol +U_CE links)
+     ***************************************************************************/
+
+    const canvas = document.getElementById('transistorCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // UI Controls & Readouts
+    const sliderUBE = document.getElementById('sliderUBE');
+    const sliderUCE = document.getElementById('sliderUCE');
+    const badgeUBEState = document.getElementById('badgeUBEState');
+    const badgeUCEState = document.getElementById('badgeUCEState');
+    const readoutUBE = document.getElementById('readoutUBE');
+    const readoutIB = document.getElementById('readoutIB');
+    const readoutWidthBE = document.getElementById('readoutWidthBE');
+    const readoutUCE = document.getElementById('readoutUCE');
+    const readoutIC = document.getElementById('readoutIC');
+    const readoutWidthBC = document.getElementById('readoutWidthBC');
+    const statusDot = document.getElementById('statusDot');
+    const statusHeadline = document.getElementById('statusHeadline');
+    const livePhysicsText = document.getElementById('livePhysicsText');
+
+    // Simulation State
+    const state = {
+      uBE: 0.0,                 // Target Base-Emitter Voltage (-1.0V to +1.2V)
+      uCE: 3.0,                 // Target Collector-Emitter Voltage (0.0V to +5.0V)
+      smoothUBE: 0.0,
+      smoothUCE: 3.0,
+
+      // Depletion Layer Widths (in normalized crystal fraction)
+      // Junction BE is at col boundary 8 (between Base cols 6..7 and Emitter cols 8..13)
+      // Junction BC is at col boundary 6 (between Collector cols 0..5 and Base cols 6..7)
+      beWidthFrac: 0.11,        // Current BE depletion width fraction
+      targetBEWidthFrac: 0.11,
+      bcWidthFrac: 0.24,        // Current BC depletion width fraction
+      targetBCWidthFrac: 0.24,
+
+      iB: 0.0,                  // Base current in mA
+      iC: 0.0,                  // Collector current in mA
+      beta: 20,                 // Visual & telemetry current gain I_C / I_B = 20 (~95% pass-through, ~5% recomb)
+
+      // Genesis Animation ("Urzustand -> Gleichgewicht: Beide Sperrschichten aufbauen")
+      genesisActive: false,
+      genesisTimer: 0,
+      genesisDuration: 8.5,
+      genesisPhaseText: '',
+
+      // Crystal Grid (4 rows x 14 columns)
+      // Cols 0..5 = Collector (n), Cols 6..7 = Base (p, narrow!), Cols 8..13 = Emitter (n+)
+      rows: 4,
+      cols: 14,
+      atoms: [],
+
+      // Active Particles in Upper Crystal
+      electrons: [],            // Free electrons {x, y, vx, vy, role, targetAtom, ...}
+      recombinations: [],       // Flash animations when electron recombines with hole in Base
+      valenceHops: [],          // Bound electron hopping down in Base -> hole moves up!
+      wireParticles: [],        // Electrons in external wires (Emitter injection, Base extraction, Collector exit)
+      spawnCounter: 0,          // Counts injected Emitter electrons to deterministically route ~5% to Base holes & ~95% to Collector
+
+      // Active Particles in Lower 3-Zone Water Riverbed
+      waterDrops: [],           // {zone, xNorm, depth, vx, vy, isBaseDrain, ...}
+      waterSplashes: [],
+
+      // Accumulators
+      time: 0,
+      emitterSpawnAcc: 0,
+      baseHoleAcc: 0,
+      waterSpawnAcc: 0
+    };
+
+    // Layout Geometry Cache
+    let geom = {
+      w: 1150,
+      h: 750,
+      crystalLeft: 125,
+      crystalRight: 1025,
+      crystalWidth: 900,
+      crystalTop: 56,
+      crystalBottom: 296,
+      crystalHeight: 240,
+
+      // Exact X positions of the two p-n junctions
+      jBC_X: 510,               // Boundary between Collector (cols 0..5) and Base (cols 6..7)
+      jBE_X: 640,               // Boundary between Base (cols 6..7) and Emitter (cols 8..13)
+      baseCenterX: 575,
+
+      // Sync Bridge
+      bridgeTop: 315,
+      bridgeBottom: 375,
+
+      // Lower 3-Zone Water Riverbed
+      waterTop: 382,
+      waterBottom: 730,
+      waterPivotY: 515
+    };
+
+    /**
+     * Initializes the 4x14 NPN crystal lattice:
+     * - Cols 0..5:  Collector (n)
+     * - Cols 6..7:  Base (p, narrow)
+     * - Cols 8..13: Emitter (n+, heavily doped)
+     */
+    function initCrystalLattice() {
+      state.atoms = [];
+      for (let r = 0; r < state.rows; r++) {
+        for (let c = 0; c < state.cols; c++) {
+          let zone = 'collector';
+          if (c === 6 || c === 7) zone = 'base';
+          else if (c >= 8) zone = 'emitter';
+
+          state.atoms.push({
+            row: r,
+            col: c,
+            zone: zone,
+            x: 0,
+            y: 0,
+            // For Base (p) atoms: hasHole = true means open hole; false means filled by electron (immobile ⊖ ion)
+            hasHole: zone === 'base',
+            incomingElectron: false,
+            holeCooldown: 0,
+            // For Collector (n) & Emitter (n+) atoms: isUncoveredDonor = true inside depletion layer (⊕ ion)
+            isUncoveredDonor: false,
+            ionFlash: 0
+          });
+        }
+      }
+      updateLayoutGeometry();
+      populateInitialCarriers(false);
+      initWaterRiverbed();
+    }
+
+    /**
+     * Updates responsive coordinates so the upper NPN crystal and lower 3-zone riverbed
+     * share the exact horizontal junction positions (jBC_X and jBE_X).
+     */
+    function updateLayoutGeometry() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(660, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      geom.w = rect.width;
+      geom.h = rect.height;
+
+      const marginX = Math.max(68, Math.min(130, geom.w * 0.10));
+      geom.crystalLeft = marginX;
+      geom.crystalRight = geom.w - marginX;
+      geom.crystalWidth = geom.crystalRight - geom.crystalLeft;
+
+      geom.crystalTop = 54;
+      geom.crystalHeight = Math.round(geom.h * 0.31);
+      geom.crystalBottom = geom.crystalTop + geom.crystalHeight;
+
+      const colStep = geom.crystalWidth / state.cols;
+      const rowStep = geom.crystalHeight / state.rows;
+
+      // Junction BC is between col 5 and col 6 (6/14 of width)
+      geom.jBC_X = geom.crystalLeft + 6 * colStep;
+      // Junction BE is between col 7 and col 8 (8/14 of width)
+      geom.jBE_X = geom.crystalLeft + 8 * colStep;
+      geom.baseCenterX = (geom.jBC_X + geom.jBE_X) * 0.5;
+
+      geom.bridgeTop = geom.crystalBottom + 32;
+      geom.bridgeBottom = geom.bridgeTop + 42;
+
+      geom.waterTop = geom.bridgeBottom + 8;
+      geom.waterBottom = geom.h - 14;
+      geom.waterPivotY = geom.waterTop + 118;
+
+      for (const atom of state.atoms) {
+        atom.x = geom.crystalLeft + (atom.col + 0.5) * colStep;
+        atom.y = geom.crystalTop + (atom.row + 0.5) * rowStep;
+      }
+    }
+
+    /**
+     * Populates initial free electrons in Collector (n) and Emitter (n+)
+     * and sets initial depletion ion states.
+     */
+    function populateInitialCarriers(isUrzustand) {
+      state.electrons = [];
+      state.recombinations = [];
+      state.valenceHops = [];
+      state.wireParticles = [];
+
+      const bounds = getDepletionBounds(isUrzustand ? 0 : state.beWidthFrac, isUrzustand ? 0 : state.bcWidthFrac);
+
+      for (const atom of state.atoms) {
+        atom.ionFlash = 0;
+        atom.incomingElectron = false;
+        atom.holeCooldown = 0;
+
+        if (atom.zone === 'base') {
+          if (isUrzustand) {
+            atom.hasHole = true;
+          } else {
+            // In equilibrium, edge holes of Base inside BC or BE depletion zones are filled (⊖)
+            const inBC = atom.x < bounds.bcRight;
+            const inBE = atom.x > bounds.beLeft;
+            atom.hasHole = !(inBC || inBE);
+          }
+        } else if (atom.zone === 'collector') {
+          atom.isUncoveredDonor = !isUrzustand && (atom.x > bounds.bcLeft);
+          if (!atom.isUncoveredDonor) {
+            state.electrons.push({
+              x: atom.x + (Math.random() - 0.5) * 14,
+              y: atom.y + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 26,
+              vy: (Math.random() - 0.5) * 26,
+              role: 'thermal_collector',
+              homeAtom: atom
+            });
+          }
+        } else if (atom.zone === 'emitter') {
+          atom.isUncoveredDonor = !isUrzustand && (atom.x < bounds.beRight);
+          if (!atom.isUncoveredDonor) {
+            // n+ Emitter is heavily doped -> spawn 2 free electrons per neutral donor atom!
+            for (let k = 0; k < 2; k++) {
+              state.electrons.push({
+                x: atom.x + (Math.random() - 0.5) * 18,
+                y: atom.y + (Math.random() - 0.5) * 18,
+                vx: (Math.random() - 0.5) * 32,
+                vy: (Math.random() - 0.5) * 32,
+                role: 'thermal_emitter',
+                homeAtom: atom
+              });
+            }
+          }
+        }
+      }
+    }
+
+    /**
+     * Computes exact pixel boundaries for both depletion zones (BC on left, BE on right).
+     */
+    function getDepletionBounds(beFrac, bcFrac) {
+      const W = geom.crystalWidth;
+      const baseHalfW = (geom.jBE_X - geom.jBC_X) * 0.5;
+
+      // BE Depletion Zone around jBE_X (asymmetric: penetrates deeper into lightly-doped Base than n+ Emitter)
+      const beTotalPx = beFrac * W;
+      const beLeft = Math.max(geom.baseCenterX + 2, geom.jBE_X - beTotalPx * 0.58);
+      const beRight = Math.min(geom.crystalRight - 18, geom.jBE_X + beTotalPx * 0.42);
+
+      // BC Depletion Zone around jBC_X (expands strongly into Collector as U_CE increases, and partly into Base)
+      const bcTotalPx = bcFrac * W;
+      const bcLeft = Math.max(geom.crystalLeft + 22, geom.jBC_X - bcTotalPx * 0.76);
+      const bcRight = Math.min(geom.baseCenterX - 2, geom.jBC_X + Math.min(baseHalfW - 3, bcTotalPx * 0.24));
+
+      return { bcLeft, bcRight, beLeft, beRight };
+    }
+
+    /**
+     * Initializes water droplets in the lower 3-zone riverbed.
+     */
+    function initWaterRiverbed() {
+      state.waterDrops = [];
+      state.waterSplashes = [];
+
+      // Populate right Emitter reservoir (s from +0.12 to +0.50)
+      for (let i = 0; i < 85; i++) {
+        state.waterDrops.push({
+          x: geom.jBE_X + 25 + Math.random() * (geom.crystalRight - geom.jBE_X - 35),
+          depth: Math.random(),
+          vx: (Math.random() - 0.5) * 15,
+          vy: 0,
+          zone: 'emitter_pool',
+          radius: 3.0 + Math.random() * 2.0,
+          alpha: 0.7 + Math.random() * 0.3
+        });
+      }
+
+      // Populate far-left Collector bottom pool (outside BC dry zone)
+      for (let i = 0; i < 35; i++) {
+        state.waterDrops.push({
+          x: geom.crystalLeft + 12 + Math.random() * 90,
+          depth: Math.random(),
+          vx: (Math.random() - 0.5) * 12,
+          vy: 0,
+          zone: 'collector_pool',
+          radius: 3.0 + Math.random() * 1.8,
+          alpha: 0.65 + Math.random() * 0.3
+        });
+      }
+    }
+
+    /**
+     * Starts the step-by-step genesis animation:
+     * "⚡ Urzustand → Gleichgewicht (Beide Sperrschichten aufbauen)"
+     */
+    function startGenesisAnimation() {
+      state.uBE = 0.0;
+      state.uCE = 0.0;
+      state.smoothUBE = 0.0;
+      state.smoothUCE = 0.0;
+      sliderUBE.value = "0.00";
+      sliderUCE.value = "0.0";
+
+      state.genesisActive = true;
+      state.genesisTimer = 0;
+      state.beWidthFrac = 0.0;
+      state.bcWidthFrac = 0.0;
+      state.targetBEWidthFrac = 0.0;
+      state.targetBCWidthFrac = 0.0;
+
+      populateInitialCarriers(true);
+      initWaterRiverbed();
+      updateUI();
+    }
+
+    function setUBE(val) {
+      state.genesisActive = false;
+      state.uBE = Math.max(-1.0, Math.min(1.2, parseFloat(val)));
+      sliderUBE.value = state.uBE.toFixed(2);
+      updateUI();
+    }
+
+    function setUCE(val) {
+      state.genesisActive = false;
+      state.uCE = Math.max(0.0, Math.min(5.0, parseFloat(val)));
+      sliderUCE.value = state.uCE.toFixed(1);
+      updateUI();
+    }
+
+    function applyPreset(ube, uce) {
+      state.genesisActive = false;
+      state.uBE = ube;
+      state.uCE = uce;
+      sliderUBE.value = ube.toFixed(2);
+      sliderUCE.value = uce.toFixed(1);
+      updateUI();
+    }
+
+    sliderUBE.addEventListener('input', (e) => {
+      state.genesisActive = false;
+      state.uBE = parseFloat(e.target.value);
+      updateUI();
+    });
+
+    sliderUCE.addEventListener('input', (e) => {
+      state.genesisActive = false;
+      state.uCE = parseFloat(e.target.value);
+      updateUI();
+    });
+
+    window.addEventListener('resize', () => {
+      updateLayoutGeometry();
+    });
+
+    /**
+     * Computes target depletion widths and transistor currents (I_B, I_C) from U_BE and U_CE.
+     */
+    function computeTransistorPhysics() {
+      const uBE = state.smoothUBE;
+      const uCE = state.smoothUCE;
+
+      if (state.genesisActive) {
+        const t = state.genesisTimer;
+        if (t < 1.3) {
+          state.targetBEWidthFrac = 0.01;
+          state.targetBCWidthFrac = 0.01;
+          state.genesisPhaseText = 'Phase 1/3 (Urzustand 0%): n-Kollektor, p-Basis und n⁺-Emitter frisch zusammengefügt – noch keine Sperrschichten!';
+        } else if (t < 6.8) {
+          const p = (t - 1.3) / 5.5;
+          state.targetBEWidthFrac = 0.01 + p * 0.10;
+          state.targetBCWidthFrac = 0.01 + p * 0.10;
+          state.genesisPhaseText = 'Phase 2/3 (Diffusion von beiden Seiten): Elektronen aus Emitter (rechts) & Kollektor (links) füllen die Rand-Löcher der p-Basis!';
+        } else {
+          state.targetBEWidthFrac = 0.11;
+          state.targetBCWidthFrac = 0.11;
+          state.genesisPhaseText = 'Phase 3/3 (Gleichgewicht 100%): Beide 0,7-V-Diffusionsbarrieren (BC- und BE-Sperrschicht) sind fertig aufgebaut!';
+        }
+        state.iB = 0;
+        state.iC = 0;
+        return;
+      }
+
+      // 1. Right BE-Junction Depletion Width (controlled by U_BE)
+      if (uBE <= 0) {
+        // Reverse bias on BE expands BE depletion zone
+        state.targetBEWidthFrac = 0.11 + (-uBE / 1.0) * 0.09;
+      } else if (uBE < 0.70) {
+        const ratio = uBE / 0.70;
+        state.targetBEWidthFrac = 0.11 * (1 - 0.82 * Math.pow(ratio, 1.2));
+      } else {
+        const over = uBE - 0.70;
+        state.targetBEWidthFrac = Math.max(0.008, 0.02 * (1 - over / 0.45));
+      }
+
+      // 2. Left BC-Junction Depletion Width (reverse-biased by Collector-Base voltage U_CB = U_CE - U_BE)
+      const uCB = Math.max(-0.5, uCE - uBE);
+      if (uCB >= 0) {
+        // Grows noticeably wider as U_CE increases from 0V to 5V!
+        state.targetBCWidthFrac = 0.11 + (uCB / 5.0) * 0.24;
+      } else {
+        state.targetBCWidthFrac = Math.max(0.03, 0.11 + uCB * 0.12);
+      }
+
+      // 3. Base Current I_B and Collector Current I_C
+      if (uBE < 0.65) {
+        state.iB = 0.0;
+        state.iC = 0.0;
+      } else {
+        const drive = (uBE - 0.65) / 0.55; // 0 .. 1
+        state.iB = 0.15 + Math.pow(drive, 1.45) * 4.85; // up to 5.0 mA
+        // Collector current requires U_CE > 0.1V to pull electrons across
+        const collectorPull = uCE < 0.35 ? (uCE / 0.35) : (1.0 + (uCE - 0.35) * 0.04);
+        state.iC = state.iB * state.beta * collectorPull;
+      }
+    }
+
+    /**
+     * Updates all UI badges, telemetry numbers, and live physical explanation text.
+     */
+    function updateUI() {
+      const uBE = state.uBE;
+      const uCE = state.uCE;
+
+      readoutUBE.textContent = `${uBE > 0 ? '+' : ''}${uBE.toFixed(2).replace('.', ',')} V`;
+      readoutUCE.textContent = `+${uCE.toFixed(1).replace('.', ',')} V`;
+      readoutIB.innerHTML = `I<sub>B</sub>: ${state.iB.toFixed(2).replace('.', ',')} mA`;
+      readoutIC.innerHTML = `I<sub>C</sub>: ${state.iC.toFixed(1).replace('.', ',')} mA`;
+
+      const bePct = Math.round((state.beWidthFrac / 0.20) * 100);
+      const bcPct = Math.round((state.bcWidthFrac / 0.35) * 100);
+      readoutWidthBE.textContent = `BE-Sperrschicht: ${bePct}%`;
+      readoutWidthBC.textContent = `BC-Sperrschicht: ${bcPct}%`;
+
+      // U_BE Badge
+      if (uBE < -0.02) {
+        badgeUBEState.textContent = `Sperrbereich (${uBE.toFixed(2).replace('.', ',')} V)`;
+        badgeUBEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      } else if (uBE < 0.68) {
+        badgeUBEState.textContent = `Schwellenbereich (${uBE > 0 ? '+' : ''}${uBE.toFixed(2).replace('.', ',')} V < 0,7V)`;
+        badgeUBEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else {
+        badgeUBEState.textContent = `Durchlass / Aktiv (+${uBE.toFixed(2).replace('.', ',')} V ≥ 0,7V)`;
+        badgeUBEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      }
+
+      // U_CE Badge
+      if (uCE < 0.2) {
+        badgeUCEState.textContent = `Flach (0,0 V – kein Zugfeld)`;
+        badgeUCEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-700 text-slate-300 border border-slate-600';
+      } else if (uCE < 2.5) {
+        badgeUCEState.textContent = `Moderates Feld (+${uCE.toFixed(1).replace('.', ',')} V)`;
+        badgeUCEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      } else {
+        badgeUCEState.textContent = `Starker Kollektor-Sog (+${uCE.toFixed(1).replace('.', ',')} V)`;
+        badgeUCEState.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40';
+      }
+
+      if (state.genesisActive) {
+        statusDot.className = 'w-3 h-3 rounded-full bg-purple-400 animate-ping shadow-[0_0_12px_#c084fc]';
+        statusHeadline.textContent = 'Entstehungs-Animation: Beide Sperrschichten (BC & BE) bauen sich auf...';
+        statusHeadline.className = 'text-xs sm:text-sm font-bold text-purple-300';
+        livePhysicsText.innerHTML = `<strong class="text-purple-300">${state.genesisPhaseText}</strong>`;
+        return;
+      }
+
+      if (uBE < 0.68) {
+        statusDot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#fbbf24]';
+        if (uCE >= 1.0) {
+          statusHeadline.textContent = `Sperrzustand / Bereit (U_BE=${uBE.toFixed(2).replace('.', ',')}V, U_CE=+${uCE.toFixed(1).replace('.', ',')}V) – Kein Stromfluss`;
+          statusHeadline.className = 'text-xs sm:text-sm font-bold text-amber-300';
+          livePhysicsText.innerHTML =
+            `<strong>Transistor sperrt (Bereitschaft):</strong> Die hohe Kollektorspannung <strong>U<sub>CE</sub> = +${uCE.toFixed(1).replace('.', ',')} V</strong> erzeugt links eine <strong>breite BC-Sperrschicht</strong> (im Wasserbett ein steiler, komplett trockener Abhang). Da rechts <strong>U<sub>BE</sub> &lt; 0,7 V</strong> ist, bleibt die BE-Schwelle trocken und kein Elektron erreicht den Steilhang.`;
+        } else {
+          statusHeadline.textContent = `Ruhezustand / Gleichgewicht (Beide 0,7-V-Sperrschichten aktiv)`;
+          statusHeadline.className = 'text-xs sm:text-sm font-bold text-slate-300';
+          livePhysicsText.innerHTML =
+            `<strong>Thermisches Gleichgewicht:</strong> Sowohl die linke <strong>BC-Sperrschicht</strong> als auch die rechte <strong>BE-Sperrschicht</strong> halten die freien Elektronen zurück. Im unteren Flussbett staut sich das Wasser vor den beiden Trockenzonen.`;
+        }
+      } else {
+        statusDot.className = 'w-3 h-3 rounded-full bg-emerald-400 animate-ping shadow-[0_0_12px_#10b981]';
+        statusHeadline.textContent = `Verstärkerbetrieb aktiv! (I_B = ${state.iB.toFixed(2).replace('.', ',')} mA steuert I_C = ${state.iC.toFixed(1).replace('.', ',')} mA)`;
+        statusHeadline.className = 'text-xs sm:text-sm font-bold text-emerald-400';
+        livePhysicsText.innerHTML =
+          `<strong>Transistor-Verstärkung (U<sub>BE</sub> &ge; 0,7 V):</strong> Rechts strömen massenhaft Elektronen aus dem <strong>n⁺-Emitter</strong> in die schmale Basis. Unten an der Basis saugt der +Pol gebundene Elektronen ab ➔ <strong>neue Löcher entstehen</strong> (~5% Rekombination = <strong>I<sub>B</sub></strong>). <strong>~95% der Elektronen</strong> erreichen die Kante der BC-Sperrschicht und schießen durch das starke Feld (Steilhang) in den Kollektor (<strong>I<sub>C</sub></strong>)!`;
+      }
+    }
+
+    /**
+     * Triggers simultaneous bilateral diffusion steps during the "Urzustand -> Gleichgewicht" animation:
+     * An electron from Emitter (col 8) diffuses left into Base (col 7), AND
+     * an electron from Collector (col 5) diffuses right into Base (col 6).
+     */
+    function triggerGenesisStep(rowIdx) {
+      // 1. Right BE Junction: Emitter (col 8) -> Base (col 7)
+      const emAtom = state.atoms[rowIdx * state.cols + 8];
+      const baseRightAtom = state.atoms[rowIdx * state.cols + 7];
+      if (emAtom && baseRightAtom && baseRightAtom.hasHole) {
+        emAtom.isUncoveredDonor = true;
+        emAtom.ionFlash = 1.0;
+        baseRightAtom.incomingElectron = true;
+        state.electrons.push({
+          x: emAtom.x,
+          y: emAtom.y,
+          vx: 0,
+          vy: 0,
+          role: 'genesis_diffuse',
+          targetAtom: baseRightAtom
+        });
+      }
+
+      // 2. Left BC Junction: Collector (col 5) -> Base (col 6)
+      const colAtom = state.atoms[rowIdx * state.cols + 5];
+      const baseLeftAtom = state.atoms[rowIdx * state.cols + 6];
+      if (colAtom && baseLeftAtom && baseLeftAtom.hasHole) {
+        colAtom.isUncoveredDonor = true;
+        colAtom.ionFlash = 1.0;
+        baseLeftAtom.incomingElectron = true;
+        state.electrons.push({
+          x: colAtom.x,
+          y: colAtom.y,
+          vx: 0,
+          vy: 0,
+          role: 'genesis_diffuse',
+          targetAtom: baseLeftAtom
+        });
+      }
+    }
+
+    /**
+     * Main physics update loop for both the NPN crystal and the 3-zone water riverbed.
+     */
+    function updateSimulation(dt) {
+      state.time += dt;
+
+      // Smoothly interpolate voltages
+      state.smoothUBE += (state.uBE - state.smoothUBE) * Math.min(1, dt * 10);
+      state.smoothUCE += (state.uCE - state.smoothUCE) * Math.min(1, dt * 10);
+
+      computeTransistorPhysics();
+
+      const speed = state.genesisActive ? 2.5 : 6.5;
+      state.beWidthFrac += (state.targetBEWidthFrac - state.beWidthFrac) * Math.min(1, dt * speed);
+      state.bcWidthFrac += (state.targetBCWidthFrac - state.bcWidthFrac) * Math.min(1, dt * speed);
+
+      const bounds = getDepletionBounds(state.beWidthFrac, state.bcWidthFrac);
+
+      // -----------------------------------------------------------------------
+      // A. GENESIS ANIMATION CONTROLLER (Bilateral Depletion Layer Formation)
+      // -----------------------------------------------------------------------
+      if (state.genesisActive) {
+        const prevT = state.genesisTimer;
+        state.genesisTimer += dt;
+
+        const steps = [
+          { t: 1.6, row: 0 },
+          { t: 2.7, row: 1 },
+          { t: 3.8, row: 2 },
+          { t: 4.9, row: 3 }
+        ];
+        for (const s of steps) {
+          if (prevT < s.t && state.genesisTimer >= s.t) {
+            triggerGenesisStep(s.row);
+          }
+        }
+        if (state.genesisTimer >= state.genesisDuration) {
+          state.genesisActive = false;
+        }
+        updateUI();
+      } else {
+        updateUI();
+      }
+
+      // -----------------------------------------------------------------------
+      // B. UPDATE CRYSTAL LATTICE ATOMS & DEPLETION IONS
+      // -----------------------------------------------------------------------
+      const isConducting = !state.genesisActive && state.smoothUBE >= 0.65;
+
+      for (const atom of state.atoms) {
+        if (atom.ionFlash > 0) atom.ionFlash = Math.max(0, atom.ionFlash - dt * 1.8);
+        if (atom.holeCooldown > 0) atom.holeCooldown = Math.max(0, atom.holeCooldown - dt);
+
+        if (!state.genesisActive) {
+          if (atom.zone === 'collector') {
+            const wasIon = atom.isUncoveredDonor;
+            atom.isUncoveredDonor = atom.x > bounds.bcLeft;
+            if (!wasIon && atom.isUncoveredDonor) atom.ionFlash = 0.75;
+          } else if (atom.zone === 'emitter') {
+            const wasIon = atom.isUncoveredDonor;
+            atom.isUncoveredDonor = (atom.x < bounds.beRight) && !isConducting;
+            if (!wasIon && atom.isUncoveredDonor) atom.ionFlash = 0.75;
+          } else if (atom.zone === 'base') {
+            if (!isConducting) {
+              // In non-conducting mode, Base atoms inside BC or BE depletion bounds have filled holes (⊖ ions)
+              // Only middle rows or neutral core keep an open hole unless reverse biased
+              const inDepletion = (atom.x < bounds.bcRight + 8) || (atom.x > bounds.beLeft - 8);
+              atom.hasHole = !inDepletion && (atom.row === 1 || atom.row === 2);
+            }
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // C. ACTIVE TRANSISTOR MODE (U_BE >= 0.65V):
+      //    1. Base Hole Creation at bottom Base terminal (+U_BE extracts bound electron -> Hole moves UP!)
+      //    2. Continuous Emitter Electron Spawning at right terminal (-GND)
+      //    3. ~5% Recombination in Base (I_B) vs. ~95% High-Speed Sweep across BC Depletion Zone (I_C)
+      // -----------------------------------------------------------------------
+      if (isConducting) {
+        const drive = Math.min(1.0, (state.smoothUBE - 0.62) / 0.58);
+        const emitterRate = 8.0 + drive * 18.0; // High electron injection rate from n+ Emitter
+        const baseHoleRate = 1.1 + drive * 2.2; // Small Base hole creation rate (I_B)
+
+        // 1. ECHTE LOCH-ENTSTEHUNG AM UNTEREN BASIS-ANSCHLUSS (+Pol von U_BE)
+        state.baseHoleAcc += dt * baseHoleRate;
+        while (state.baseHoleAcc >= 1.0) {
+          state.baseHoleAcc -= 1.0;
+
+          // Pick col 6 or col 7 at the bottom row (row 3) of the p-Base
+          const baseCol = Math.random() < 0.5 ? 6 : 7;
+          const bottomBaseAtom = state.atoms[3 * state.cols + baseCol];
+
+          if (bottomBaseAtom) {
+            bottomBaseAtom.hasHole = true;
+            bottomBaseAtom.ionFlash = 1.0;
+
+            // Animate bound valence electron being extracted downwards into the Base wire (+Pol U_BE)!
+            state.wireParticles.push({
+              x1: bottomBaseAtom.x,
+              y1: bottomBaseAtom.y,
+              x2: geom.baseCenterX,
+              y2: geom.crystalBottom + 30,
+              progress: 0,
+              speed: 2.6,
+              label: 'e⁻ abgesaugt (I_B)'
+            });
+
+            // Make another bound valence electron hop DOWN from an upper Base row (row 2 -> 3 or 1 -> 2),
+            // so the open Hole visibly migrates UPWARDS into the Base center!
+            const targetRow = 1 + Math.floor(Math.random() * 2); // row 1 or 2
+            const upperBaseAtom = state.atoms[targetRow * state.cols + baseCol];
+            if (upperBaseAtom && !upperBaseAtom.hasHole) {
+              upperBaseAtom.hasHole = true;
+              upperBaseAtom.ionFlash = 0.8;
+              state.valenceHops.push({
+                fromX: upperBaseAtom.x,
+                fromY: upperBaseAtom.y,
+                toX: bottomBaseAtom.x,
+                toY: bottomBaseAtom.y,
+                progress: 0,
+                speed: 3.2
+              });
+            }
+          }
+        }
+
+        // 2. DAUER-SPAWNING FREIER ELEKTRONEN AM RECHTEN EMITTER-MINUSPOL
+        state.emitterSpawnAcc += dt * emitterRate;
+        while (state.emitterSpawnAcc >= 1.0) {
+          state.emitterSpawnAcc -= 1.0;
+          state.spawnCounter++;
+
+          const r = Math.floor(Math.random() * state.rows);
+          const rightAtom = state.atoms[r * state.cols + 13];
+          const spawnY = rightAtom ? rightAtom.y + (Math.random() - 0.5) * 20 : geom.crystalTop + 60;
+
+          // External wire injection animation on right Emitter terminal
+          state.wireParticles.push({
+            x1: geom.crystalRight + 36,
+            y1: spawnY,
+            x2: geom.crystalRight - 4,
+            y2: spawnY,
+            progress: 0,
+            speed: 3.5,
+            label: ''
+          });
+
+          // ~5% (1 in 12 visually so user sees frequent recombinations alongside massive collector stream)
+          // recombine with open Holes in the p-Base; ~95% shoot straight through the BC depletion zone!
+          const openBaseHoles = state.atoms.filter(a => a.zone === 'base' && a.hasHole && !a.incomingElectron);
+          const shouldRecombine = (state.spawnCounter % 10 === 0) && openBaseHoles.length > 0;
+
+          let targetHole = null;
+          if (shouldRecombine) {
+            targetHole = openBaseHoles[Math.floor(Math.random() * openBaseHoles.length)];
+            targetHole.incomingElectron = true;
+          }
+
+          state.electrons.push({
+            x: geom.crystalRight - 8,
+            y: spawnY,
+            vx: -(125 + drive * 95),
+            vy: (Math.random() - 0.5) * 22,
+            role: shouldRecombine ? 'emitter_to_base_recomb' : 'emitter_to_collector_sweep',
+            targetAtom: targetHole,
+            sweptByBCField: false
+          });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // D. UPDATE FREE ELECTRONS IN CRYSTAL
+      // -----------------------------------------------------------------------
+      const uCEFactor = Math.max(0.2, state.smoothUCE / 3.5);
+
+      for (let i = state.electrons.length - 1; i >= 0; i--) {
+        const el = state.electrons[i];
+
+        if (el.role === 'genesis_diffuse' && el.targetAtom) {
+          const dx = el.targetAtom.x - el.x;
+          const dy = el.targetAtom.y - el.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 10) {
+            el.targetAtom.hasHole = false;
+            el.targetAtom.incomingElectron = false;
+            el.targetAtom.ionFlash = 1.0;
+            state.recombinations.push({
+              x: el.targetAtom.x,
+              y: el.targetAtom.y,
+              progress: 0,
+              radius: 26,
+              text: 'Rekombination (→ ⊖)'
+            });
+            state.electrons.splice(i, 1);
+            continue;
+          } else {
+            el.x += (dx / dist) * 120 * dt;
+            el.y += (dy / dist) * 120 * dt;
+          }
+        } else if (el.role === 'emitter_to_base_recomb') {
+          // Electron destined to recombine with a newly created Hole in the narrow p-Base (~5% I_B)
+          if (!el.targetAtom || !el.targetAtom.hasHole) {
+            const openHoles = state.atoms.filter(a => a.zone === 'base' && a.hasHole && !a.incomingElectron);
+            if (openHoles.length > 0) {
+              el.targetAtom = openHoles[0];
+              el.targetAtom.incomingElectron = true;
+            } else {
+              // No open hole left -> convert to collector sweep!
+              el.role = 'emitter_to_collector_sweep';
+            }
+          }
+
+          if (el.targetAtom) {
+            const dx = el.targetAtom.x - el.x;
+            const dy = el.targetAtom.y - el.y;
+            const dist = Math.hypot(dx, dy);
+            const spd = 155;
+            if (dist < 11) {
+              // RECOMBINATION IN P-BASE!
+              el.targetAtom.hasHole = false;
+              el.targetAtom.incomingElectron = false;
+              el.targetAtom.holeCooldown = 0.25;
+              el.targetAtom.ionFlash = 1.0;
+              state.recombinations.push({
+                x: el.targetAtom.x,
+                y: el.targetAtom.y,
+                progress: 0,
+                radius: 28,
+                text: 'I_B Rekombination (~5%)'
+              });
+              state.electrons.splice(i, 1);
+              continue;
+            } else {
+              el.x += (dx / dist) * spd * dt;
+              el.y += (dy / dist) * spd * dt;
+            }
+          }
+        } else if (el.role === 'emitter_to_collector_sweep') {
+          // ~95% OF ELECTRONS: Cross narrow Base, hit the BC Depletion Layer edge, and get
+          // violently accelerated leftwards by the strong Collector Electric Field (U_CE)!
+          if (el.x <= bounds.bcRight + 8) {
+            el.sweptByBCField = true;
+            // Massive acceleration inside BC depletion zone & Collector!
+            el.vx = Math.min(-220, el.vx - 680 * uCEFactor * dt);
+          }
+
+          el.x += el.vx * dt;
+          el.y += el.vy * dt;
+
+          if (el.y < geom.crystalTop + 16 || el.y > geom.crystalBottom - 16) {
+            el.vy *= -1;
+          }
+
+          // Reached Left Collector (+U_CE) Electrode -> Exit into Collector wire!
+          if (el.x <= geom.crystalLeft + 8) {
+            state.wireParticles.push({
+              x1: geom.crystalLeft - 4,
+              y1: el.y,
+              x2: geom.crystalLeft - 38,
+              y2: el.y,
+              progress: 0,
+              speed: 4.0,
+              label: ''
+            });
+            state.electrons.splice(i, 1);
+            continue;
+          }
+        } else if (el.role === 'thermal_emitter') {
+          // Keep thermal Emitter electrons to the right of BE depletion boundary
+          const minX = Math.max(geom.jBE_X + 10, bounds.beRight + 8);
+          const maxX = geom.crystalRight - 12;
+          el.x += el.vx * dt;
+          el.y += el.vy * dt;
+          if (el.x < minX) { el.x = minX + 2; el.vx = Math.abs(el.vx); }
+          if (el.x > maxX) { el.x = maxX - 2; el.vx = -Math.abs(el.vx); }
+          if (el.y < geom.crystalTop + 14) { el.y = geom.crystalTop + 14; el.vy = Math.abs(el.vy); }
+          if (el.y > geom.crystalBottom - 14) { el.y = geom.crystalBottom - 14; el.vy = -Math.abs(el.vy); }
+        } else if (el.role === 'thermal_collector') {
+          // Keep thermal Collector electrons to the left of BC depletion boundary
+          const minX = geom.crystalLeft + 12;
+          const maxX = Math.max(geom.crystalLeft + 28, bounds.bcLeft - 8);
+          el.x += el.vx * dt;
+          el.y += el.vy * dt;
+          if (el.x < minX) { el.x = minX + 2; el.vx = Math.abs(el.vx); }
+          if (el.x > maxX) { el.x = maxX - 2; el.vx = -Math.abs(el.vx); }
+          if (el.y < geom.crystalTop + 14) { el.y = geom.crystalTop + 14; el.vy = Math.abs(el.vy); }
+          if (el.y > geom.crystalBottom - 14) { el.y = geom.crystalBottom - 14; el.vy = -Math.abs(el.vy); }
+        }
+      }
+
+      // Update Recombinations, Valence Hops & Wire Particles
+      for (let i = state.recombinations.length - 1; i >= 0; i--) {
+        state.recombinations[i].progress += dt * 1.85;
+        if (state.recombinations[i].progress >= 1) state.recombinations.splice(i, 1);
+      }
+      for (let i = state.valenceHops.length - 1; i >= 0; i--) {
+        state.valenceHops[i].progress += dt * state.valenceHops[i].speed;
+        if (state.valenceHops[i].progress >= 1) state.valenceHops.splice(i, 1);
+      }
+      for (let i = state.wireParticles.length - 1; i >= 0; i--) {
+        state.wireParticles[i].progress += dt * state.wireParticles[i].speed;
+        if (state.wireParticles[i].progress >= 1) state.wireParticles.splice(i, 1);
+      }
+
+      // -----------------------------------------------------------------------
+      // E. UPDATE LOWER 3-ZONE WATER RIVERBED SIMULATION
+      // -----------------------------------------------------------------------
+      updateWaterRiverbed(dt, bounds, isConducting);
+    }
+
+    /**
+     * Updates the synchronized 3-zone water riverbed:
+     * - Right zone (Emitter): Tilts with U_BE. Dry on BE-weir when U_BE < 0.7V; overflows into Base when U_BE >= 0.7V.
+     * - Middle zone (Base): Narrow trough with bottom drain pipe I_B (~5% of drops fall down the drain).
+     * - Left zone (Collector chute): Tilts steeply down-left with U_CE. Completely DRY across the BC-zone when U_BE < 0.7V,
+     *   turns into a high-speed waterfall chute (~95% I_C) when U_BE >= 0.7V!
+     */
+    function updateWaterRiverbed(dt, bounds, isConducting) {
+      const drive = isConducting ? Math.min(1.0, (state.smoothUBE - 0.62) / 0.58) : 0;
+      const uCEFactor = Math.max(0.15, state.smoothUCE / 3.5);
+
+      // Spawn new flowing water drops at right Emitter source when conducting
+      if (isConducting) {
+        const rate = 28 + drive * 52;
+        state.waterSpawnAcc += dt * rate;
+        while (state.waterSpawnAcc >= 1.0) {
+          state.waterSpawnAcc -= 1.0;
+          const isDrainDrop = Math.random() < 0.08; // ~5-8% visually drop down the narrow Base drain tube (I_B)
+          state.waterDrops.push({
+            x: geom.crystalRight - 14,
+            depth: Math.random(),
+            vx: -(110 + drive * 75),
+            vy: 0,
+            zone: isDrainDrop ? 'flow_to_base_drain' : 'flow_to_collector',
+            drainY: 0,
+            radius: 3.1 + Math.random() * 1.9,
+            alpha: 0.75 + Math.random() * 0.25
+          });
+        }
+      }
+
+      for (let i = state.waterDrops.length - 1; i >= 0; i--) {
+        const d = state.waterDrops[i];
+
+        if (d.zone === 'flow_to_base_drain') {
+          // Moves left from Emitter into Base chamber, then falls down the Base drain pipe (I_B)!
+          if (d.x > geom.baseCenterX + (Math.random() - 0.5) * 14) {
+            d.x += d.vx * dt;
+          } else {
+            // Fall down through the vertical Base drain pipe!
+            d.drainY = (d.drainY || 0) + 145 * dt;
+            if (d.drainY > 68) {
+              state.waterDrops.splice(i, 1);
+              continue;
+            }
+          }
+        } else if (d.zone === 'flow_to_collector') {
+          // ~95% Main stream: crosses Emitter & narrow Base, then hits the steep Collector chute at jBC_X!
+          if (d.x <= geom.jBC_X) {
+            // Accelerate rapidly down the steep Collector chute (controlled by U_CE)!
+            d.vx -= 520 * uCEFactor * dt;
+          }
+          d.x += d.vx * dt;
+
+          if (d.x < geom.crystalLeft + 10) {
+            state.waterDrops.splice(i, 1);
+            continue;
+          }
+        } else if (d.zone === 'emitter_pool') {
+          // Resident pool drops in the right Emitter basin
+          const minX = isConducting ? geom.jBE_X - 5 : Math.max(geom.jBE_X + 6, bounds.beRight);
+          const maxX = geom.crystalRight - 12;
+          d.vx += (Math.random() - 0.5) * 40 * dt + (-state.smoothUBE * 18) * dt;
+          d.vx = Math.max(-35, Math.min(35, d.vx));
+          d.x += d.vx * dt;
+          if (d.x < minX) { d.x = minX + 2; d.vx = Math.abs(d.vx) * 0.6; }
+          if (d.x > maxX) { d.x = maxX - 2; d.vx = -Math.abs(d.vx) * 0.6; }
+        } else if (d.zone === 'collector_pool') {
+          // Resident pool drops in the far-left Collector basin (recede left as BC dry zone expands!)
+          const minX = geom.crystalLeft + 10;
+          const maxX = Math.max(geom.crystalLeft + 32, bounds.bcLeft);
+          d.vx += (Math.random() - 0.5) * 35 * dt - (state.smoothUCE * 8) * dt;
+          d.vx = Math.max(-30, Math.min(30, d.vx));
+          d.x += d.vx * dt;
+          if (d.x < minX) { d.x = minX + 2; d.vx = Math.abs(d.vx) * 0.6; }
+          if (d.x > maxX) { d.x = maxX - 2; d.vx = -Math.abs(d.vx) * 0.6; }
+        }
+      }
+    }
+
+    /***************************************************************************
+     * RENDERING PIPELINE:
+     * 1. Upper NPN Crystal Lattice (Collector [n] | Base [p] | Emitter [n+])
+     * 2. Vertical Dashed Synchronization Bridge for both Depletion Zones
+     * 3. Lower 3-Zone Tilting Water Riverbed (Collector Chute | Base Drain | Emitter Ramp)
+     ***************************************************************************/
+    function renderAll() {
+      ctx.clearRect(0, 0, geom.w, geom.h);
+
+      const bounds = getDepletionBounds(state.beWidthFrac, state.bcWidthFrac);
+      const isConducting = !state.genesisActive && state.smoothUBE >= 0.65;
+
+      drawUpperNPNCrystal(bounds, isConducting);
+      drawSynchronizationBridge(bounds, isConducting);
+      drawLowerWaterRiverbed(bounds, isConducting);
+    }
+
+    /**
+     * Renders the upper NPN semiconductor crystal, both depletion layers (BC & BE),
+     * electric field vectors, electrodes (Collector +U_CE on left, Base +U_BE at bottom, Emitter -GND on right),
+     * holes, ions, and electrons.
+     */
+    function drawUpperNPNCrystal(bounds, isConducting) {
+      const { crystalLeft, crystalRight, crystalTop, crystalBottom, crystalWidth, crystalHeight, jBC_X, jBE_X, baseCenterX } = geom;
+
+      ctx.save();
+
+      // Top Zone Titles
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('◀ KOLLEKTOR (n, normal dotiert)', crystalLeft, 22);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText('BASIS (p, schmal)', baseCenterX, 22);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillText('EMITTER (n⁺, stark dotiert – Elektronen-Quelle) ▶', crystalRight, 22);
+
+      // Sub-labels for junctions
+      ctx.font = '600 10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#c084fc';
+      ctx.fillText('BC-Übergang', jBC_X, 42);
+      ctx.fillStyle = '#f472b6';
+      ctx.fillText('BE-Übergang', jBE_X, 42);
+
+      // 1. Zone Backgrounds
+      // Left: Collector (n)
+      const colGrad = ctx.createLinearGradient(crystalLeft, 0, jBC_X, 0);
+      colGrad.addColorStop(0, 'rgba(8, 47, 73, 0.42)');
+      colGrad.addColorStop(1, 'rgba(12, 74, 110, 0.24)');
+      ctx.fillStyle = colGrad;
+      ctx.fillRect(crystalLeft, crystalTop, jBC_X - crystalLeft, crystalHeight);
+
+      // Middle: Narrow Base (p)
+      const baseGrad = ctx.createLinearGradient(jBC_X, 0, jBE_X, 0);
+      baseGrad.addColorStop(0, 'rgba(136, 19, 55, 0.36)');
+      baseGrad.addColorStop(1, 'rgba(159, 18, 57, 0.36)');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(jBC_X, crystalTop, jBE_X - jBC_X, crystalHeight);
+
+      // Right: Heavily doped Emitter (n+)
+      const emGrad = ctx.createLinearGradient(jBE_X, 0, crystalRight, 0);
+      emGrad.addColorStop(0, 'rgba(14, 116, 144, 0.28)');
+      emGrad.addColorStop(1, 'rgba(6, 78, 99, 0.48)');
+      ctx.fillStyle = emGrad;
+      ctx.fillRect(jBE_X, crystalTop, crystalRight - jBE_X, crystalHeight);
+
+      // 2. Draw Left BC-Depletion Layer (Basis-Kollektor-Sperrschicht)
+      const bcW = Math.max(0, bounds.bcRight - bounds.bcLeft);
+      if (bcW > 4) {
+        const bcDepGrad = ctx.createLinearGradient(bounds.bcLeft, 0, bounds.bcRight, 0);
+        bcDepGrad.addColorStop(0, 'rgba(139, 92, 246, 0.22)');
+        bcDepGrad.addColorStop(0.65, 'rgba(15, 23, 42, 0.80)');
+        bcDepGrad.addColorStop(1, 'rgba(244, 63, 94, 0.22)');
+        ctx.fillStyle = bcDepGrad;
+        ctx.fillRect(bounds.bcLeft, crystalTop, bcW, crystalHeight);
+
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(bounds.bcLeft, crystalTop);
+        ctx.lineTo(bounds.bcLeft, crystalBottom);
+        ctx.moveTo(bounds.bcRight, crystalTop);
+        ctx.lineTo(bounds.bcRight, crystalBottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // BC Sperrschicht Pill & Electric Field Force Arrows (pulling electrons left to Collector +U_CE!)
+        const bcCenter = (bounds.bcLeft + bounds.bcRight) * 0.5;
+        const bcPct = Math.round((state.bcWidthFrac / 0.35) * 100);
+        ctx.fillStyle = 'rgba(88, 28, 135, 0.88)';
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 1;
+        const pw = Math.min(bcW - 6, 185);
+        if (pw > 55) {
+          ctx.beginPath();
+          ctx.roundRect(bcCenter - pw / 2, crystalTop + 6, pw, 19, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f3e8ff';
+          ctx.font = 'bold 10.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`BC-Sperrschicht (${bcPct}%)`, bcCenter, crystalTop + 19);
+        }
+
+        // Draw strong Electric Field Acceleration Arrows inside BC Depletion Zone
+        const arrowY = crystalBottom - 15;
+        const arrowSpan = Math.min(bcW * 0.38, 75);
+        if (arrowSpan > 16) {
+          ctx.strokeStyle = isConducting ? '#34d399' : '#facc15';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(bcCenter + arrowSpan, arrowY);
+          ctx.lineTo(bcCenter - arrowSpan, arrowY);
+          ctx.lineTo(bcCenter - arrowSpan + 8, arrowY - 4);
+          ctx.moveTo(bcCenter - arrowSpan, arrowY);
+          ctx.lineTo(bcCenter - arrowSpan + 8, arrowY + 4);
+          ctx.stroke();
+
+          ctx.fillStyle = isConducting ? '#6ee7b7' : '#fde047';
+          ctx.font = 'bold 9.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(
+            isConducting ? '⚡ Beschleunigungsfeld (95% Durchschuss!)' : 'Starkes Zugfeld zum +Kollektor (U_CE)',
+            bcCenter,
+            arrowY - 6
+          );
+        }
+      }
+
+      // 3. Draw Right BE-Depletion Layer (Basis-Emitter-Sperrschicht)
+      const beW = Math.max(0, bounds.beRight - bounds.beLeft);
+      if (beW > 6 && !isConducting) {
+        const beDepGrad = ctx.createLinearGradient(bounds.beLeft, 0, bounds.beRight, 0);
+        beDepGrad.addColorStop(0, 'rgba(244, 63, 94, 0.22)');
+        beDepGrad.addColorStop(0.5, 'rgba(15, 23, 42, 0.78)');
+        beDepGrad.addColorStop(1, 'rgba(34, 211, 238, 0.22)');
+        ctx.fillStyle = beDepGrad;
+        ctx.fillRect(bounds.beLeft, crystalTop, beW, crystalHeight);
+
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(bounds.beLeft, crystalTop);
+        ctx.lineTo(bounds.beLeft, crystalBottom);
+        ctx.moveTo(bounds.beRight, crystalTop);
+        ctx.lineTo(bounds.beRight, crystalBottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const beCenter = (bounds.beLeft + bounds.beRight) * 0.5;
+        const bePct = Math.round((state.beWidthFrac / 0.20) * 100);
+        const pw = Math.min(beW - 4, 165);
+        if (pw > 50) {
+          ctx.fillStyle = 'rgba(131, 24, 67, 0.88)';
+          ctx.strokeStyle = '#f472b6';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(beCenter - pw / 2, crystalTop + 6, pw, 19, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fce7f3';
+          ctx.font = 'bold 10.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`BE-Sperrschicht (${bePct}%)`, beCenter, crystalTop + 19);
+        }
+      } else if (isConducting) {
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(jBE_X - 68, crystalTop + 6, 136, 19, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BE offen (U_BE ≥ 0,7V) ⬅', jBE_X, crystalTop + 19);
+      }
+
+      // Metallurgical Junction Lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(jBC_X, crystalTop);
+      ctx.lineTo(jBC_X, crystalBottom);
+      ctx.moveTo(jBE_X, crystalTop);
+      ctx.lineTo(jBE_X, crystalBottom);
+      ctx.stroke();
+
+      // Crystal Outer Border
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(crystalLeft, crystalTop, crystalWidth, crystalHeight);
+
+      // 4. Draw Electrodes & Terminals (Left Collector +U_CE, Bottom Base +U_BE, Right Emitter -GND)
+      drawTransistorTerminals(isConducting);
+
+      // 5. Subtle Crystal Lattice Grid Bonds
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.24)';
+      ctx.lineWidth = 1.3;
+      for (const atom of state.atoms) {
+        if (atom.col < state.cols - 1) {
+          const rn = state.atoms[atom.row * state.cols + atom.col + 1];
+          ctx.beginPath(); ctx.moveTo(atom.x, atom.y); ctx.lineTo(rn.x, rn.y); ctx.stroke();
+        }
+        if (atom.row < state.rows - 1) {
+          const bn = state.atoms[(atom.row + 1) * state.cols + atom.col];
+          ctx.beginPath(); ctx.moveTo(atom.x, atom.y); ctx.lineTo(bn.x, bn.y); ctx.stroke();
+        }
+      }
+
+      // 6. Draw Lattice Atoms (Collector n, Base p with Holes/Ions, Emitter n+)
+      for (const atom of state.atoms) {
+        ctx.save();
+        if (atom.zone === 'base') {
+          const isFilledIon = !atom.hasHole;
+          ctx.beginPath();
+          ctx.arc(atom.x, atom.y, 13, 0, Math.PI * 2);
+          ctx.fillStyle = isFilledIon ? 'rgba(159, 18, 57, 0.88)' : 'rgba(30, 41, 59, 0.85)';
+          ctx.fill();
+          ctx.lineWidth = isFilledIon ? 2 : 1.2;
+          ctx.strokeStyle = isFilledIon ? '#fb7185' : '#64748b';
+          ctx.stroke();
+
+          if (atom.hasHole) {
+            // OPEN HOLE: Glowing dashed rose/orange ring!
+            const pulse = 0.75 + 0.25 * Math.sin(state.time * 5.5 + atom.row);
+            const hx = atom.x + 10;
+            const hy = atom.y - 8;
+
+            ctx.beginPath();
+            ctx.arc(hx, hy, 7.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+            ctx.fill();
+            ctx.setLineDash([3, 2]);
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = `rgba(251, 113, 133, ${0.75 + 0.25 * pulse})`;
+            ctx.shadowColor = '#f43f5e';
+            ctx.shadowBlur = 8 * pulse;
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#fda4af';
+            ctx.font = 'bold 9px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('p', atom.x, atom.y);
+          } else {
+            // FILLED HOLE -> Immobile Negative Acceptor Ion (⊖)
+            ctx.fillStyle = '#fda4af';
+            ctx.font = 'bold 13px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('⊖', atom.x, atom.y + 0.5);
+          }
+        } else {
+          // Collector (n) or Emitter (n+) Donor Atom
+          const isIon = atom.isUncoveredDonor;
+          const isEmitter = atom.zone === 'emitter';
+          ctx.beginPath();
+          ctx.arc(atom.x, atom.y, isEmitter ? 13.5 : 12.5, 0, Math.PI * 2);
+          ctx.fillStyle = isIon
+            ? (isEmitter ? 'rgba(8, 145, 178, 0.9)' : 'rgba(3, 105, 161, 0.9)')
+            : 'rgba(30, 41, 59, 0.82)';
+          ctx.fill();
+          ctx.lineWidth = isIon ? 2.2 : 1.2;
+          ctx.strokeStyle = isIon ? '#38bdf8' : '#475569';
+          ctx.stroke();
+
+          ctx.fillStyle = isIon ? '#e0f2fe' : '#7dd3fc';
+          ctx.font = isIon ? 'bold 12.5px JetBrains Mono, monospace' : '600 11px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('⊕', atom.x, atom.y + 0.5);
+        }
+
+        if (atom.ionFlash > 0) {
+          ctx.beginPath();
+          ctx.arc(atom.x, atom.y, 13 + (1 - atom.ionFlash) * 13, 0, Math.PI * 2);
+          ctx.strokeStyle = atom.zone === 'base'
+            ? `rgba(251, 113, 133, ${atom.ionFlash})`
+            : `rgba(56, 189, 248, ${atom.ionFlash})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 7. Draw Bound Valence Electron Hop Arcs in p-Base (shows hole moving up when bound e- hops down!)
+      for (const hop of state.valenceHops) {
+        const t = hop.progress;
+        const cx = hop.fromX + (hop.toX - hop.fromX) * t + Math.sin(t * Math.PI) * 14;
+        const cy = hop.fromY + (hop.toY - hop.fromY) * t;
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(hop.fromX, hop.fromY);
+        ctx.quadraticCurveTo(hop.fromX + 16, (hop.fromY + hop.toY) * 0.5, hop.toX, hop.toY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 8. Draw Free Conduction Electrons (Blue/Cyan glowing particles with "-")
+      for (const el of state.electrons) {
+        ctx.save();
+        // Speed trail when accelerated across the BC Depletion Layer!
+        if (el.sweptByBCField) {
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(el.x, el.y);
+          ctx.lineTo(el.x + 18, el.y);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(el.x, el.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = el.role === 'genesis_diffuse'
+          ? '#fde047'
+          : (el.sweptByBCField ? '#34d399' : '#22d3ee');
+        ctx.shadowColor = el.sweptByBCField ? '#10b981' : '#06b6d4';
+        ctx.shadowBlur = 9;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#020617';
+        ctx.font = 'bold 10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('-', el.x, el.y + 0.5);
+        ctx.restore();
+      }
+
+      // 9. Draw Recombination Flashes in p-Base
+      for (const rec of state.recombinations) {
+        const p = rec.progress;
+        const alpha = Math.max(0, 1 - p);
+        const rad = 6 + p * rec.radius;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rec.x, rec.y, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(250, 204, 21, ${alpha})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        if (p < 0.85) {
+          ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(rec.text, rec.x, rec.y - 14 - p * 10);
+        }
+        ctx.restore();
+      }
+
+      // 10. Genesis Banner if active
+      if (state.genesisActive) {
+        ctx.fillStyle = 'rgba(59, 7, 100, 0.94)';
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 1.5;
+        const bw = Math.min(crystalWidth - 20, 680);
+        const bx = (crystalLeft + crystalRight - bw) * 0.5;
+        const by = crystalBottom - 34;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, 26, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f3e8ff';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.genesisPhaseText, (crystalLeft + crystalRight) * 0.5, by + 17);
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * Draws the 3 Transistor Terminals:
+     * - Left: Collector (+U_CE)
+     * - Bottom Middle: Base (+U_BE control wire where bound electrons are extracted)
+     * - Right: Emitter (-GND where free electrons are continuously spawned)
+     */
+    function drawTransistorTerminals(isConducting) {
+      const { crystalLeft, crystalRight, crystalTop, crystalBottom, crystalHeight, baseCenterX, jBC_X, jBE_X } = geom;
+      const midY = (crystalTop + crystalBottom) * 0.5;
+
+      // 1. Left Collector Terminal (+U_CE)
+      const colActive = state.smoothUCE > 0.1;
+      const colColor = colActive ? '#ef4444' : '#64748b';
+      ctx.fillStyle = colColor;
+      ctx.fillRect(crystalLeft - 12, crystalTop + 8, 10, crystalHeight - 16);
+
+      ctx.strokeStyle = colColor;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(crystalLeft - 12, midY);
+      ctx.lineTo(16, midY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(34, midY, 19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 16px JetBrains Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(colActive ? '+' : '0', 34, midY + 1);
+
+      ctx.font = 'bold 10px Inter, sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Kollektor (C)', 36, midY - 28);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`U_CE = +${state.smoothUCE.toFixed(1)}V`, 40, midY + 29);
+      if (isConducting) {
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('⬅ ~95% I_C', 38, midY + 42);
+      }
+
+      // 2. Right Emitter Terminal (-GND)
+      const emColor = '#3b82f6';
+      ctx.fillStyle = emColor;
+      ctx.fillRect(crystalRight + 2, crystalTop + 8, 10, crystalHeight - 16);
+
+      ctx.strokeStyle = emColor;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(crystalRight + 12, midY);
+      ctx.lineTo(geom.w - 16, midY);
+      ctx.stroke();
+
+      const rightBadgeX = geom.w - 34;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(rightBadgeX, midY, 19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 17px JetBrains Mono, monospace';
+      ctx.fillText('−', rightBadgeX, midY + 1);
+
+      ctx.font = 'bold 10px Inter, sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Emitter (E)', rightBadgeX - 2, midY - 28);
+      ctx.fillStyle = '#67e8f9';
+      ctx.fillText('GND (Minuspol)', rightBadgeX - 6, midY + 29);
+      if (isConducting) {
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillText('spawnt e⁻ ⬅', rightBadgeX - 6, midY + 42);
+      }
+
+      // 3. Bottom Middle Base Terminal (+U_BE)
+      const baseColor = state.smoothUBE > 0.05 ? '#f43f5e' : (state.smoothUBE < -0.05 ? '#3b82f6' : '#64748b');
+      ctx.fillStyle = baseColor;
+      ctx.fillRect(jBC_X + 6, crystalBottom + 1, (jBE_X - jBC_X) - 12, 8);
+
+      ctx.strokeStyle = baseColor;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(baseCenterX, crystalBottom + 9);
+      ctx.lineTo(baseCenterX, crystalBottom + 29);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = baseColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(baseCenterX - 92, crystalBottom + 12, 184, 20, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fda4af';
+      ctx.font = 'bold 10px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      const bSign = state.smoothUBE >= 0 ? '+' : '';
+      ctx.fillText(
+        isConducting
+          ? `Basis (+Pol U_BE): saugt e⁻ ab ➔ erzeugt Löcher!`
+          : `Basis-Anschluss (U_BE = ${bSign}${state.smoothUBE.toFixed(2)}V)`,
+        baseCenterX,
+        crystalBottom + 22
+      );
+
+      // Draw animated wire electrons
+      for (const wp of state.wireParticles) {
+        const t = wp.progress;
+        const x = wp.x1 + (wp.x2 - wp.x1) * t;
+        const y = wp.y1 + (wp.y2 - wp.y1) * t;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowColor = '#22d3ee';
+        ctx.shadowBlur = 7;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    /**
+     * Draws the vertical dashed synchronization lines connecting both upper depletion layers
+     * (BC-Sperrschicht & BE-Sperrschicht) to the lower 3-zone water riverbed.
+     */
+    function drawSynchronizationBridge(bounds, isConducting) {
+      const { crystalBottom, waterTop, bridgeTop, bridgeBottom, jBC_X, jBE_X } = geom;
+
+      ctx.save();
+
+      // 1. Left BC Depletion Zone Sync Corridor
+      const bcW = Math.max(0, bounds.bcRight - bounds.bcLeft);
+      if (bcW > 4) {
+        const gradBC = ctx.createLinearGradient(0, crystalBottom, 0, waterTop + 80);
+        gradBC.addColorStop(0, 'rgba(168, 85, 247, 0.20)');
+        gradBC.addColorStop(1, 'rgba(245, 158, 11, 0.14)');
+        ctx.fillStyle = gradBC;
+        ctx.fillRect(bounds.bcLeft, crystalBottom, bcW, (waterTop - crystalBottom) + 95);
+
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.8)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(bounds.bcLeft, crystalBottom);
+        ctx.lineTo(bounds.bcLeft, waterTop + 100);
+        ctx.moveTo(bounds.bcRight, crystalBottom);
+        ctx.lineTo(bounds.bcRight, waterTop + 85);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // 2. Right BE Depletion Zone Sync Corridor
+      const beW = Math.max(0, bounds.beRight - bounds.beLeft);
+      if (beW > 4) {
+        const gradBE = ctx.createLinearGradient(0, crystalBottom, 0, waterTop + 80);
+        gradBE.addColorStop(0, 'rgba(244, 114, 182, 0.18)');
+        gradBE.addColorStop(1, 'rgba(56, 189, 248, 0.12)');
+        ctx.fillStyle = gradBE;
+        ctx.fillRect(bounds.beLeft, crystalBottom, beW, (waterTop - crystalBottom) + 85);
+
+        ctx.strokeStyle = 'rgba(244, 114, 182, 0.8)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(bounds.beLeft, crystalBottom);
+        ctx.lineTo(bounds.beLeft, waterTop + 85);
+        ctx.moveTo(bounds.beRight, crystalBottom);
+        ctx.lineTo(bounds.beRight, waterTop + 85);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Sync Banner Pills
+      const midY = (bridgeTop + bridgeBottom) * 0.5 + 4;
+      ctx.font = 'bold 10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Left Sync Pill (BC)
+      const bcMidX = (bounds.bcLeft + bounds.bcRight) * 0.5;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bcMidX - 125, midY - 11, 250, 22, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e9d5ff';
+      ctx.fillText(
+        isConducting ? '↕ BC-Feld = Wasserfall-Durchschuss (95%)' : '↕ BC-Sperrschicht = Trockener Steilhang',
+        bcMidX,
+        midY
+      );
+
+      // Right Sync Pill (BE)
+      const beMidX = Math.max(bcMidX + 255, (bounds.beLeft + bounds.beRight) * 0.5);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = '#f472b6';
+      ctx.beginPath();
+      ctx.roundRect(beMidX - 115, midY - 11, 230, 22, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#fce7f3';
+      ctx.fillText(
+        isConducting ? '↕ BE offen = Überlauf über Schwelle' : '↕ BE-Sperrschicht = BE-Trockenschwelle',
+        beMidX,
+        midY
+      );
+
+      ctx.restore();
+    }
+
+    /**
+     * Renders the lower 3-Zone Water Riverbed Model for the NPN Transistor:
+     * 1. Right Section (jBE_X to crystalRight): Emitter Channel, tilts with U_BE around jBE_X.
+     * 2. Middle Section (jBC_X to jBE_X): Narrow Base Control Chamber with bottom drain pipe I_B (~5%).
+     * 3. Left Section (crystalLeft to jBC_X): Collector Chute, tilts steeply down-left with U_CE around jBC_X!
+     */
+    function drawLowerWaterRiverbed(bounds, isConducting) {
+      const { crystalLeft, crystalRight, waterTop, waterPivotY, jBC_X, jBE_X, baseCenterX } = geom;
+      const uBE = state.smoothUBE;
+      const uCE = state.smoothUCE;
+
+      ctx.save();
+
+      // Section Header
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'left';
+      ctx.fillText('UNTERE SIMULATION: SYNCHRONISIERTES 3-ZONEN-WASSER-FLUSSBETT FÜR TRANSISTOREN', crystalLeft, waterTop + 14);
+
+      // Right Slope Indicator
+      const emTiltDeg = (uBE - 0.55) * 14;
+      const colSlopeDeg = 4 + uCE * 5.2;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = isConducting ? '#34d399' : '#fbbf24';
+      ctx.fillText(
+        `Kollektor-Gefälle (U_CE): ${colSlopeDeg.toFixed(1)}° nach links ↙ | Emitter-Rinne (U_BE): ${uBE >= 0.7 ? 'gekippt nach links ↙' : 'gestaut vor 0,7V-Schwelle'}`,
+        crystalRight,
+        waterTop + 14
+      );
+
+      // Helper function: Computes riverbed floor Y at any horizontal coordinate x
+      const baseFloorY = waterPivotY;
+      // Right Emitter end height: when uBE < 0.7V, right end is LOWER than jBE_X weir (water pools on right).
+      // When uBE >= 0.7V, right end lifts/tilts so water pours left over the jBE_X weir!
+      const emitterRightDrop = (0.65 - uBE) * 34; // positive = lower on right, negative = tilted down towards left!
+      // Left Collector chute drop: steeper downward drop to the left as uCE increases (0V -> 5V)!
+      const collectorLeftDrop = 22 + (uCE / 5.0) * 115;
+
+      function getBedFloorY(x) {
+        if (x >= jBE_X) {
+          // Right Zone: Emitter Channel with 0.7V weir hump right at jBE_X
+          const t = (x - jBE_X) / (crystalRight - jBE_X); // 0 at jBE_X, 1 at crystalRight
+          const weirHump = -18 * Math.exp(-Math.pow(t / 0.14, 2));
+          return baseFloorY + t * emitterRightDrop + weirHump;
+        } else if (x >= jBC_X) {
+          // Middle Zone: Narrow Base Chamber (flat floor with slight depression for the I_B drain pipe)
+          const t = (x - baseCenterX) / ((jBE_X - jBC_X) * 0.5);
+          const funnel = 8 * Math.exp(-t * t * 2.5);
+          return baseFloorY + funnel;
+        } else {
+          // Left Zone: Steep Collector Chute controlled by U_CE!
+          const t = (jBC_X - x) / (jBC_X - crystalLeft); // 0 at jBC_X crest, 1 at far left crystalLeft
+          return baseFloorY + t * collectorLeftDrop;
+        }
+      }
+
+      // 1. Draw the 3-Zone Riverbed Solid Structure
+      const bedThickness = 32;
+      ctx.beginPath();
+      const steps = 140;
+      for (let i = 0; i <= steps; i++) {
+        const x = crystalLeft + (crystalRight - crystalLeft) * (i / steps);
+        const y = getBedFloorY(x);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const x = crystalLeft + (crystalRight - crystalLeft) * (i / steps);
+        const y = getBedFloorY(x) + bedThickness;
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+
+      const bedGrad = ctx.createLinearGradient(crystalLeft, 0, crystalRight, 0);
+      bedGrad.addColorStop(0, '#1e293b');
+      bedGrad.addColorStop(0.42, '#475569');
+      bedGrad.addColorStop(0.58, '#334155');
+      bedGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bedGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 2. Draw the Vertical Base Drain Pipe (Steuer-Abflussrohr I_B ~5%) at baseCenterX
+      const drainFloorY = getBedFloorY(baseCenterX);
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 2;
+      ctx.fillRect(baseCenterX - 10, drainFloorY, 20, 68);
+      ctx.strokeRect(baseCenterX - 10, drainFloorY, 20, 68);
+
+      // If conducting, show a narrow trickle of water flowing down the Base drain pipe!
+      if (isConducting) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.fillRect(baseCenterX - 4, drainFloorY - 4, 8, 72);
+      }
+
+      // Base Drain Label
+      ctx.fillStyle = '#fda4af';
+      ctx.font = 'bold 10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🕳️ Basis-Sickerabfluss I_B', baseCenterX, drainFloorY + 84);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 9.5px Inter, sans-serif';
+      ctx.fillText('(~5% Rekombination mit Löchern)', baseCenterX, drainFloorY + 97);
+
+      // 3. Draw Water Bodies:
+      // 3a. Right Emitter Water Pool
+      const emitterWaterStart = isConducting ? jBE_X : Math.max(jBE_X + 6, bounds.beRight);
+      ctx.beginPath();
+      const eSteps = 45;
+      for (let i = 0; i <= eSteps; i++) {
+        const x = emitterWaterStart + (crystalRight - emitterWaterStart) * (i / eSteps);
+        const wave = Math.sin(state.time * 5 + i * 0.4) * 1.5;
+        const taper = isConducting ? 1.0 : Math.min(1.0, (x - emitterWaterStart) / 28);
+        const surfY = getBedFloorY(x) - (18 + (isConducting ? 6 : 4)) * taper + wave;
+        if (i === 0) ctx.moveTo(x, getBedFloorY(x));
+        ctx.lineTo(x, surfY);
+      }
+      for (let i = eSteps; i >= 0; i--) {
+        const x = emitterWaterStart + (crystalRight - emitterWaterStart) * (i / eSteps);
+        ctx.lineTo(x, getBedFloorY(x));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.68)';
+      ctx.fill();
+
+      // 3b. If Conducting (U_BE >= 0.7V): Continuous Waterfall Stream across Base & down the Steep Collector Chute!
+      if (isConducting) {
+        const drive = Math.min(1.0, (uBE - 0.62) / 0.58);
+        const streamThickness = 9 + drive * 10;
+
+        ctx.beginPath();
+        const cSteps = 75;
+        for (let i = 0; i <= cSteps; i++) {
+          const x = crystalLeft + (jBE_X - crystalLeft) * (i / cSteps);
+          const wave = Math.sin(state.time * 9 - i * 0.5) * 1.6;
+          ctx.lineTo(x, getBedFloorY(x) - streamThickness + wave);
+        }
+        for (let i = cSteps; i >= 0; i--) {
+          const x = crystalLeft + (jBE_X - crystalLeft) * (i / cSteps);
+          ctx.lineTo(x, getBedFloorY(x));
+        }
+        ctx.closePath();
+        const streamGrad = ctx.createLinearGradient(crystalLeft, 0, jBE_X, 0);
+        streamGrad.addColorStop(0, 'rgba(16, 185, 129, 0.78)');
+        streamGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.78)');
+        streamGrad.addColorStop(1, 'rgba(14, 165, 233, 0.78)');
+        ctx.fillStyle = streamGrad;
+        ctx.fill();
+      } else {
+        // 3c. When Blocked (U_BE < 0.7V): Show the receded Collector bottom pool far on the left (outside bounds.bcLeft)
+        // while the entire BC-Sperrschicht slope stays bone-dry!
+        const colPoolRight = Math.max(crystalLeft + 30, bounds.bcLeft);
+        ctx.beginPath();
+        const pSteps = 25;
+        for (let i = 0; i <= pSteps; i++) {
+          const x = crystalLeft + (colPoolRight - crystalLeft) * (i / pSteps);
+          const taper = Math.min(1.0, (colPoolRight - x) / 24);
+          const surfY = getBedFloorY(x) - 16 * taper;
+          if (i === 0) ctx.moveTo(x, getBedFloorY(x));
+          ctx.lineTo(x, surfY);
+        }
+        for (let i = pSteps; i >= 0; i--) {
+          const x = crystalLeft + (colPoolRight - crystalLeft) * (i / pSteps);
+          ctx.lineTo(x, getBedFloorY(x));
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.60)';
+        ctx.fill();
+      }
+
+      // 4. Draw Individual Animated Water Particles with Velocity Vectors
+      for (const d of state.waterDrops) {
+        let px = d.x;
+        let py = getBedFloorY(px) - 4 - d.depth * 11;
+        if (d.zone === 'flow_to_base_drain' && d.drainY > 0) {
+          px = baseCenterX + (d.depth - 0.5) * 6;
+          py = drainFloorY + d.drainY;
+        }
+
+        // Draw velocity vector tail for fast Collector chute droplets
+        if (d.zone === 'flow_to_collector' && px < jBC_X) {
+          const slope = collectorLeftDrop / (jBC_X - crystalLeft);
+          ctx.strokeStyle = 'rgba(110, 231, 183, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + 14, py - 14 * slope);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, d.radius, 0, Math.PI * 2);
+        ctx.fillStyle = (d.zone === 'flow_to_collector' && px < jBC_X)
+          ? `rgba(110, 231, 183, ${d.alpha})`
+          : `rgba(125, 211, 252, ${d.alpha})`;
+        ctx.fill();
+      }
+
+      // 5. Highlight DRY ZONES (= Sperrschichten) or Waterfall Acceleration on the Riverbed
+      if (!isConducting) {
+        // 5a. Highlight Dry Steep Collector Slope (= BC-Sperrschicht)
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(bounds.bcLeft, getBedFloorY(bounds.bcLeft) - 18);
+        ctx.lineTo(bounds.bcRight, getBedFloorY(bounds.bcRight) - 18);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const bcMidX = (bounds.bcLeft + bounds.bcRight) * 0.5;
+        const bcMidY = getBedFloorY(bcMidX) - 34;
+        ctx.fillStyle = 'rgba(120, 53, 15, 0.90)';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bcMidX - 115, bcMidY - 12, 230, 24, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = 'bold 10.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🏜️ BC-Trockenzone (Steilhang trocken!)', bcMidX, bcMidY + 4);
+        ctx.restore();
+
+        // 5b. Highlight Dry BE Weir (= BE-Sperrschicht)
+        const beMidX = (bounds.beLeft + bounds.beRight) * 0.5;
+        const beMidY = getBedFloorY(jBE_X) - 34;
+        ctx.fillStyle = 'rgba(131, 24, 67, 0.90)';
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(beMidX - 98, beMidY - 12, 196, 24, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fce7f3';
+        ctx.font = 'bold 10.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🚧 BE-Trockenzone (0,7V-Schwelle)', beMidX, beMidY + 4);
+      } else {
+        // Conducting: Highlight the Waterfall Chute Acceleration (~95% I_C)
+        const chuteMidX = (crystalLeft + jBC_X) * 0.5;
+        const chuteMidY = getBedFloorY(chuteMidX) - 38;
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(chuteMidX - 135, chuteMidY - 12, 270, 24, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🌊 Kollektor-Sturzbach (~95% Durchschuss I_C!)', chuteMidX, chuteMidY + 4);
+      }
+
+      // 6. Right Emitter Water Source Pipe & Left Collector Drain Basin
+      const pipeX = crystalRight - 22;
+      const pipeY = getBedFloorY(crystalRight) - 52;
+      ctx.fillStyle = '#0284c7';
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(pipeX - 16, pipeY, 32, 18, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+      ctx.fillRect(pipeX - 6, pipeY + 18, 12, 34);
+
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = 'bold 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('💧 Emitter-Wasserquelle (n⁺)', crystalRight - 4, pipeY - 6);
+
+      // Left Collector Outflow Label
+      const leftFloorY = getBedFloorY(crystalLeft);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 10.5px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('⬅ Kollektor-Hauptabfluss (I_C)', crystalLeft + 6, leftFloorY + 48);
+
+      ctx.restore();
+    }
+
+    // Main Animation Loop
+    let lastTime = performance.now();
+    function animate(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      updateSimulation(dt);
+      renderAll();
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      initCrystalLattice();
+      updateUI();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
