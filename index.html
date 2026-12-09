@@ -23,7 +23,7 @@
       line-height: 1.5;
     }
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
     h1 {
@@ -34,17 +34,28 @@
       margin: 0 0 1.5rem;
       color: var(--muted);
     }
-    input[type="search"] {
-      width: 100%;
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    input[type="search"], select {
       padding: 0.75rem 1rem;
       font-size: 1rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      margin-bottom: 1.5rem;
     }
-    input[type="search"]:focus {
+    input[type="search"] {
+      flex: 1 1 260px;
+    }
+    select {
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+    input:focus, select:focus {
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
@@ -70,50 +81,125 @@
       border-color: var(--accent);
       transform: translateY(-1px);
     }
-    .hint {
+    .meta {
       display: block;
       font-size: 0.85rem;
       color: var(--muted);
       font-weight: 400;
       margin-top: 0.2rem;
     }
+    .status {
+      color: var(--muted);
+      padding: 1rem 0;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>Elektrotechnik – HTML-Sammlung</h1>
-    <p class="subtitle">Kompakte Erklärungen und Übersichten für die Techniker-Ausbildung</p>
+    <p class="subtitle">Automatische Übersicht aller hochgeladenen Erklär-Seiten</p>
 
-    <input id="search" type="search" placeholder="Thema suchen (z. B. Transistor, Knotenpunkt, Mikrocontroller)...">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Thema oder Dateiname suchen...">
+      <select id="sort" aria-label="Sortierung">
+        <option value="alpha-asc">Alphabetisch (A → Z)</option>
+        <option value="alpha-desc">Alphabetisch (Z → A)</option>
+        <option value="age-asc">Älteste zuerst (aufsteigend)</option>
+        <option value="age-desc">Neueste zuerst (absteigend)</option>
+      </select>
+    </div>
 
-    <ul id="list">
-      <!-- Beispiel-Einträge – Dateinamen an deine echten HTML-Dateien anpassen -->
-      <li>
-        <a href="knotenpunktanalyse.html">
-          Knotenpunktanalyse
-          <span class="hint">knotenpunktanalyse.html</span>
-        </a>
-      </li>
-      <li>
-        <a href="transistor-grundlagen.html">
-          Transistor-Grundlagen
-          <span class="hint">transistor-grundlagen.html</span>
-        </a>
-      </li>
-    </ul>
+    <div id="status" class="status">Lade Dateien aus GitHub...</div>
+    <ul id="list"></ul>
   </div>
 
   <script>
-    const input = document.getElementById('search');
-    const items = [...document.querySelectorAll('#list li')];
+    const OWNER = 'Jakuge';
+    const REPO = 'Elektrotechnik-HTML-Sammlung';
+    const BRANCH = 'main';
 
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      items.forEach(li => {
-        const match = li.textContent.toLowerCase().includes(q);
-        li.style.display = match ? '' : 'none';
+    const listEl = document.getElementById('list');
+    const statusEl = document.getElementById('status');
+    const searchEl = document.getElementById('search');
+    const sortEl = document.getElementById('sort');
+
+    let files = [];
+
+    function formatTitle(path) {
+      const base = path.split('/').pop().replace(/\.html$/i, '');
+      return base
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const mode = sortEl.value;
+
+      const filtered = files.filter(f =>
+        f.title.toLowerCase().includes(q) || f.path.toLowerCase().includes(q)
+      );
+
+      filtered.sort((a, b) => {
+        if (mode === 'alpha-asc') return a.title.localeCompare(b.title, 'de');
+        if (mode === 'alpha-desc') return b.title.localeCompare(a.title, 'de');
+        if (mode === 'age-asc') return a.order - b.order;
+        if (mode === 'age-desc') return b.order - a.order;
+        return 0;
       });
-    });
+
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        statusEl.textContent = files.length === 0
+          ? 'Noch keine weiteren .html-Dateien im Repository gefunden.'
+          : 'Keine passenden Themen gefunden.';
+        return;
+      }
+
+      statusEl.textContent = `${filtered.length} Erklärung${filtered.length === 1 ? '' : 'en'}`;
+
+      for (const f of filtered) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = f.path;
+        a.innerHTML = `${f.title}<span class="meta">${f.path}</span>`;
+        li.appendChild(a);
+        listEl.appendChild(li);
+      }
+    }
+
+    async function loadFiles() {
+      try {
+        const url = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const htmlEntries = (data.tree || [])
+          .filter(item =>
+            item.type === 'blob' &&
+            item.path.toLowerCase().endsWith('.html') &&
+            item.path.toLowerCase() !== 'index.html'
+          );
+
+        // Reihenfolge im Git-Tree als Näherung für das Hinzufügen nutzen
+        files = htmlEntries.map((item, idx) => ({
+          path: item.path,
+          title: formatTitle(item.path),
+          order: idx
+        }));
+
+        render();
+      } catch (err) {
+        statusEl.textContent = `Konnte Dateiliste nicht laden (${err.message}).`;
+      }
+    }
+
+    searchEl.addEventListener('input', render);
+    sortEl.addEventListener('change', render);
+
+    loadFiles();
   </script>
 </body>
 </html>
