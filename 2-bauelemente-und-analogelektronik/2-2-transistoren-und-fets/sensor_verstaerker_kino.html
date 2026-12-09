@@ -525,7 +525,7 @@
       </div>
 
       <div class="timeline-row">
-        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 16</span>
+        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 15</span>
         <input id="timelineSlider" type="range" min="0" max="1000" value="0" />
         <span id="progressPct" style="font-size:0.82rem;color:var(--accent);min-width:44px;text-align:right;">0%</span>
       </div>
@@ -551,25 +551,18 @@
 
           <!-- Masse-Symbole (T-Balken unten) -->
           <g stroke="#0f172a" stroke-width="2.2" fill="none">
-            <!-- Masse unter Sensor -->
             <line x1="88" y1="432" x2="88" y2="452" />
             <line x1="72" y1="452" x2="104" y2="452" />
-            <!-- Masse unter C16 -->
             <line x1="146" y1="364" x2="146" y2="452" />
             <line x1="130" y1="452" x2="162" y2="452" />
-            <!-- Masse unter R15 Schleifer -->
             <line x1="208" y1="382" x2="208" y2="452" />
             <line x1="192" y1="452" x2="224" y2="452" />
-            <!-- Masse unter R19 -->
             <line x1="286" y1="418" x2="286" y2="452" />
             <line x1="270" y1="452" x2="302" y2="452" />
-            <!-- Masse unter R23 -->
             <line x1="504" y1="418" x2="504" y2="452" />
             <line x1="488" y1="452" x2="520" y2="452" />
-            <!-- Masse unter R27 -->
             <line x1="598" y1="418" x2="598" y2="452" />
             <line x1="582" y1="452" x2="614" y2="452" />
-            <!-- Masse unter R29 -->
             <line x1="686" y1="418" x2="686" y2="452" />
             <line x1="670" y1="452" x2="702" y2="452" />
           </g>
@@ -609,7 +602,6 @@
           <!-- R15 (5,6 kΩ Trimmer) von Basis V1 an Masse -->
           <line x1="208" y1="274" x2="208" y2="314" stroke="#0f172a" stroke-width="2" />
           <rect x="198" y="314" width="20" height="50" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
-          <!-- Trimmer-Pfeil -->
           <line x1="186" y1="368" x2="226" y2="312" stroke="#0f172a" stroke-width="2" />
           <polygon points="228,309 220,313 225,318" fill="#0f172a" />
           <line x1="208" y1="364" x2="208" y2="382" stroke="#0f172a" stroke-width="2" />
@@ -653,13 +645,10 @@
           <!-- Stufe 2: PNP-Transistor V2 mit Emitter an L+ und C20 (4,7 nF) Miller-Kondensator -->
           <line x1="504" y1="46" x2="504" y2="154" stroke="#0f172a" stroke-width="2" />
           <circle cx="504" cy="178" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-          <!-- Basis V2 links -->
           <line x1="462" y1="202" x2="494" y2="202" stroke="#0f172a" stroke-width="2.2" />
           <line x1="494" y1="162" x2="494" y2="194" stroke="#0f172a" stroke-width="2.8" />
-          <!-- Emitter V2 oben mit Pfeil nach innen -->
           <line x1="494" y1="169" x2="516" y2="154" stroke="#0f172a" stroke-width="2" />
           <polygon points="495,168 504,167 500,161" fill="#0f172a" />
-          <!-- Kollektor V2 unten -->
           <line x1="494" y1="187" x2="516" y2="202" stroke="#0f172a" stroke-width="2" />
           <line x1="504" y1="202" x2="504" y2="348" stroke="#0f172a" stroke-width="2" />
           <text x="462" y="160" font-size="15" font-weight="700" fill="#0f172a">V2</text>
@@ -739,7 +728,7 @@
           <g id="stationMarkers"></g>
 
           <!-- Signal-Leuchtpunkt auf der Leiterbahn -->
-          <circle id="signalDot" cx="88" cy="342" r="8.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" filter="url(#glowSpot)" />
+          <circle id="signalDot" cx="88" cy="365" r="8.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" filter="url(#glowSpot)" />
         </svg>
       </div>
 
@@ -829,7 +818,7 @@
         </div>
 
         <div style="margin-top:8px;">
-          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Alle 16 Stationen (inkl. Arbeitspunkte AP 1–AP 3):</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Alle 15 Stationen (inkl. Arbeitspunkte AP 1–AP 3):</div>
           <div id="stationChips" class="station-chips"></div>
         </div>
       </section>
@@ -1198,7 +1187,6 @@
       }
     ];
 
-    // Exakte Segmente entlang der Leiterbahnen (ohne Abzweig nach L+)
     const PATH_SEGMENTS = [
       { from: 0, to: 1, pts: [[88, 365], [88, 322], [146, 322], [146, 342]], dur: 1.5 },
       { from: 1, to: 2, pts: [[146, 342], [146, 322], [88, 322], [88, 274], [148, 274]], dur: 1.6 },
@@ -1216,7 +1204,6 @@
       { from: 13, to: 14, pts: [[748, 184], [786, 184]], dur: 1.1 }
     ];
 
-    // Zeitplan aufbauen: abwechselnd Verweilen an Station (Veränderung läuft) und Fahrt auf Leitung (konstant)
     const TIMELINE_EVENTS = [];
     let tCursor = 0;
     for (let i = 0; i < STATIONS.length; i++) {
@@ -1247,7 +1234,6 @@
     }
     const TOTAL_TIME = tCursor;
 
-    // UI Elemente
     const modeFilmBtn = document.getElementById('modeFilmBtn');
     const modeTourBtn = document.getElementById('modeTourBtn');
     const playPauseBtn = document.getElementById('playPauseBtn');
@@ -1374,7 +1360,7 @@
       selectedStationIdx = idx;
       const dwellEv = TIMELINE_EVENTS.find(e => e.type === 'dwell' && e.stationIndex === idx);
       if (dwellEv) {
-        currentTime = dwellEv.start + (dwellEv.end - dwellEv.start) * 0.85;
+        currentTime = dwellEv.end;
       }
       if (isFilmMode) {
         isPlaying = false;
@@ -1392,7 +1378,6 @@
         const prevSt = ev.stationIndex > 0 ? STATIONS[ev.stationIndex - 1] : st;
         const p = Math.min(1, Math.max(0, (clamped - ev.start) / Math.max(0.001, ev.end - ev.start)));
 
-        // Bei Verweilen auf der Station verschieben sich die Signalwerte sanft von prevSt auf st
         return {
           x: st.x,
           y: st.y,
@@ -1409,7 +1394,6 @@
           phaseRad: st.phaseRad
         };
       } else {
-        // Fahrt auf Leiterbahn: Werte bleiben komplett konstant auf dem Zielzustand der Ausgangsstation
         const st = STATIONS[ev.fromIndex];
         const ratio = (clamped - ev.start) / Math.max(0.001, ev.end - ev.start);
         const pos = pointAlongPolyline(ev.pts, ratio);
@@ -1469,7 +1453,7 @@
       }
 
       // Mittellinie 0 V AC
-      const midY = h * 0.55;
+      const midY = h * 0.56;
       ctx.strokeStyle = '#334155';
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -1478,35 +1462,33 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // DC-Sockel-Verschiebung im Oszilloskop (nach oben bei positivem DC-Anteil)
+      // DC-Sockel-Verschiebung im Oszilloskop
       const dcShiftPx = -(state.uDc / 12.0) * 44;
 
-      // Sichtbare Signalhöhe (logaritmisch/skaliert für klare Lesbarkeit)
+      // Sichtbare Amplitude
       let ampPx;
       if (state.vppMv <= 400) {
         ampPx = 12 + (state.vppMv / 400) * 28;
       } else {
-        ampPx = 42 + Math.min(42, ((state.vppMv - 400) / 11100) * 42);
+        ampPx = 42 + Math.min(40, ((state.vppMv - 400) / 11100) * 40);
       }
 
       const noisePx = (state.noiseMv / 4.0) * 4.5;
       const dir = Math.cos(state.phaseRad) >= 0 ? 1 : -1;
 
-      // Stehende Kurve (ohne seitliches Wandern und ohne plötzliches Umdrehen)
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
 
-      const cycles = 2.5;
-      for (let px = 12; px < w - 12; px++) {
+      // Exakt 2 volle Perioden (cycles = 2.0) und einheitliches Vorzeichen (dir) auf beiden Kurvenanteilen
+      const cycles = 2.0;
+      for (let px = 12; px <= w - 12; px++) {
         const normX = (px - 12) / (w - 24);
         const theta = normX * Math.PI * 2 * cycles;
 
-        const sineVal = Math.sin(theta) * dir;
-        // Glatter entstörter Trapez-/Rechteckpuls (Miller C20)
-        const rawSquare = Math.sin(theta) >= 0 ? 1 : -1;
-        const smoothSquare = Math.tanh(Math.sin(theta) * 4.2) * dir;
-        const pulseVal = lerp(rawSquare, smoothSquare, 0.55);
+        const baseSin = Math.sin(theta) * dir;
+        const sineVal = baseSin;
+        const pulseVal = Math.tanh(baseSin * 3.8);
 
         const shapeVal = lerp(sineVal, pulseVal, state.pulseBlend);
         const fineRipple = Math.sin(theta * 11) * noisePx;
@@ -1517,7 +1499,6 @@
       }
       ctx.stroke();
 
-      // Beschriftung oben links
       ctx.fillStyle = '#93a6c7';
       ctx.font = '12px system-ui, sans-serif';
       ctx.fillText(`U_DC Sockel: +${state.uDc.toFixed(2).replace('.', ',')} V`, 14, 20);
@@ -1527,11 +1508,9 @@
       const state = getInterpolatedStateAtTime(currentTime);
       const st = STATIONS[state.stationIdx];
 
-      // Punkt auf Schaltplan setzen
       signalDot.setAttribute('cx', state.x.toFixed(1));
       signalDot.setAttribute('cy', state.y.toFixed(1));
 
-      // Aktiven Ring & Chip hervorheben
       STATIONS.forEach((_, i) => {
         const ring = document.getElementById(`ring-${i}`);
         const chip = document.getElementById(`chip-${i}`);
@@ -1546,7 +1525,6 @@
         }
       });
 
-      // Timeline & Status
       const pct = Math.round((currentTime / TOTAL_TIME) * 100);
       slider.value = Math.round((currentTime / TOTAL_TIME) * 1000);
       progressPct.textContent = pct + '%';
@@ -1565,7 +1543,6 @@
         dwellInd.className = st.isAP ? 'badge amber' : 'badge green';
       }
 
-      // DC-Turm & Kennzahlen
       const fillPct = Math.max(0, Math.min(100, (state.uDc / 12.0) * 100));
       document.getElementById('dcBarFill').style.height = fillPct.toFixed(1) + '%';
       document.getElementById('dcBarVal').textContent = state.uDc.toFixed(2).replace('.', ',') + ' V';
@@ -1585,7 +1562,6 @@
         waveBadge.className = 'badge green';
       }
 
-      // Erklärungstexte
       document.getElementById('stationKindBadge').textContent = st.isAP ? 'Arbeitspunkt (DC / L+)' : 'Bauteil / Stufe';
       document.getElementById('stationKindBadge').className = st.isAP ? 'badge amber' : 'badge';
       document.getElementById('expTitle').textContent = st.title;
@@ -1609,7 +1585,6 @@
       requestAnimationFrame(tick);
     }
 
-    // Event-Listener
     modeFilmBtn.addEventListener('click', () => {
       isFilmMode = true;
       isPlaying = true;
@@ -1625,7 +1600,7 @@
       isPlaying = false;
       playPauseBtn.textContent = 'Film starten';
       modeTourBtn.classList.add('active');
-      modeFilmBtn.classList.remove('active');
+      modeTourBtn.classList.remove('active');
       document.getElementById('phaseBadge').textContent = 'Stationen durchklicken';
       document.getElementById('phaseBadge').className = 'badge amber';
     });
@@ -1684,7 +1659,6 @@
       renderState();
     });
 
-    // Initialisierung
     buildMarkersAndChips();
     applyR15ToStations();
     renderState();
