@@ -311,7 +311,7 @@
       </div>
 
       <div class="timeline-row">
-        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 12</span>
+        <span id="stepCounter" style="font-size:0.82rem;color:var(--muted);min-width:118px;">Station 1 / 15</span>
         <input id="timelineSlider" type="range" min="0" max="1000" value="0" />
         <span id="progressPct" style="font-size:0.82rem;color:var(--accent);min-width:44px;text-align:right;">0%</span>
       </div>
@@ -584,7 +584,7 @@
         uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 4.0,
         phaseRad: 0.0, dwellSec: 2.2,
         biasType: 'Kein DC-Offset',
-        influenceFrom: null,
+        influenceFrom: [],
         influenceText: 'Sensor liefert kleine Wechselspannung (~25 mVss) mit Störwelligkeit.',
         simple: 'Die Spule erzeugt eine kleine Sinuswelle. Weil Leitungen Störungen aufnehmen, zappelt die Kurve am Anfang noch leicht.',
         tech: 'Induktiver Geber mit 0,00 V DC Ruhespannung und überlagerter hochfrequenter Störwelligkeit.',
@@ -597,8 +597,8 @@
         uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 0.3,
         phaseRad: 0.0, dwellSec: 2.8,
         biasType: 'Kein DC-Offset',
-        influenceFrom: { x: 208, y: 340, label: 'Einfluss R15 (5,6 kΩ)' },
-        influenceText: 'Einflusslinie von R15: Der niederohmige Pfad über R15/Masse bestimmt den Fußpunkt, während C16 (3,3 nF) hohe Störungen ableitet.',
+        influenceFrom: [{ x: 208, y: 340 }],
+        influenceText: 'Einflusslinie von R15 (5,6 kΩ): Bestimmt den Fußpunkt mit, während C16 (3,3 nF) hochfrequente Störungen ableitet.',
         simple: 'C16 bügelt die feinen Störzacken weg, sodass die Sinuskurve glatt wird.',
         tech: 'C16 (3,3 nF) bildet gegen Masse einen Tiefpass für Störfrequenzen, während der Nutz-Sinus sauber passiert.',
         bias: 'Für Gleichstrom sperrt C16 – es entsteht kein DC-Sockel (0,00 V).'
@@ -610,7 +610,7 @@
         uDc: 0.00, iDcUa: 0.0, vppMv: 25.0, noiseMv: 0.3,
         phaseRad: 0.0, dwellSec: 2.4,
         biasType: 'DC-Trennung',
-        influenceFrom: { x: 208, y: 274, label: 'Teilerknoten R14/R15' },
+        influenceFrom: [{ x: 208, y: 274 }],
         influenceText: 'Einflusslinie zum Teilerknoten R14/R15: C18 trennt die Gleichspannung des Teilers vom Sensor ab.',
         simple: 'C18 lässt die Sinuswelle durch, blockt aber Gleichspannung ab.',
         tech: 'Koppelkondensator (2,2 µF): entkoppelt Gleichspannungen und leitet das AC-Signal weiter.',
@@ -623,8 +623,8 @@
         uDc: 1.28, iDcUa: 0.5, vppMv: 25.0, noiseMv: 0.3,
         phaseRad: 0.0, dwellSec: 3.2,
         biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
-        influenceFrom: { x: 208, y: 174, label: 'Spannungsteiler R14 (47kΩ) / R15 (5,6kΩ)' },
-        influenceText: 'Hier zwischen Teiler R14/R15 und Basis V1: Der Spannungsteiler legt die Basisvorspannung fest.',
+        influenceFrom: [{ x: 208, y: 174 }, { x: 208, y: 340 }],
+        influenceText: 'Spannungsteiler R14 (47 kΩ) & R15 (5,6 kΩ): Stellt hier in der Mitte +1,28 V Basisvorspannung für V1 ein.',
         simple: 'Der Punkt bleibt in der Mitte zwischen Spannungsteiler und Basis stehen: R14 und R15 stellen eine ruhige Vorspannung von ca. +1,28 V ein, damit V1 überhaupt loslegen kann.',
         tech: 'Arbeitspunkt-Vorspannung durch Spannungsteiler R14 (47 kΩ) und R15 (5,6 kΩ): U_B1 ≈ 12 V · 5,6 / (47 + 5,6) ≈ +1,28 V (I_q1 ≈ 228 µA).',
         bias: 'Arbeitspunkt-Vorspannung (DC-Ruhepunkt): Hebt das Basispotenzial auf +1,28 V, damit V1 im aktiven Bereich arbeitet.'
@@ -636,10 +636,10 @@
         uDc: 1.28, iDcUa: 525.0, vppMv: 180.0,
         noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 3.4,
         biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
-        influenceFrom: { x: 286, y: 373, label: 'Gegenkopplung R19 (1,2 kΩ)' },
-        influenceText: 'Einflusslinie von R19 (1,2 kΩ): Stabilisiert den Strom durch V1 und bestimmt zusammen mit R18 die Verstärkung.',
-        simple: 'Jetzt geht das Signal in den Transistor V1: Die Sinuskurve wird deutlich größer (ca. 7-fach verstärkt) und bleibt ein sauberer Sinus.',
-        tech: 'Gegengekoppelte Emitterschaltung (R18 = 8,2 kΩ, R19 = 1,2 kΩ): verstärkt linear auf ca. 180 mVss.',
+        influenceFrom: [{ x: 286, y: 373 }, { x: 312, y: 112 }],
+        influenceText: 'Direkt in V1: Verstärkt den Sinus (~6,8-fach auf 180 mVss) über das Verhältnis von R18 (8,2 kΩ) zu R19 (1,2 kΩ).',
+        simple: 'Jetzt geht das Signal direkt in den Transistor V1: Die Sinuskurve wird deutlich größer (ca. 7-fach verstärkt) und bleibt ein sauberer Sinus.',
+        tech: 'Gegengekoppelte Emitterschaltung (R18 = 8,2 kΩ, R19 = 1,2 kΩ): verstärkt linear mit v_u1 ≈ -R18/R19 ≈ -6,83 auf ca. 180 mVss.',
         bias: 'Arbeitspunkt-Vorspannung über R14/R15 + R19: U_E1 ≈ 0,63 V → I_C1 ≈ 0,525 mA.'
       },
       {
@@ -649,8 +649,8 @@
         uDc: 7.70, iDcUa: 525.0, vppMv: 180.0,
         noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 3.0,
         biasType: 'Kollektor-Ruhepegel (L+)',
-        influenceFrom: { x: 312, y: 112, label: 'Arbeitswiderstand R18 (8,2 kΩ) an L+' },
-        influenceText: 'Einflusslinie von R18: An 8,2 kΩ fallen 4,30 V ab; am Kollektor / MP (1) liegen +7,70 V DC.',
+        influenceFrom: [{ x: 312, y: 112 }],
+        influenceText: 'Einflusslinie von R18 (8,2 kΩ): An R18 fallen 4,30 V ab; am Kollektor / MP (1) liegen +7,70 V DC.',
         simple: 'Nach V1 liegt am Messpunkt (1) ein Gleichstrom-Sockel von +7,70 V, weil von den 12 V nur 4,30 V an R18 hängen bleiben.',
         tech: 'U_C1 = 12,0 V - (0,525 mA · 8,2 kΩ) ≈ +7,70 V DC.',
         bias: 'Kollektor-Arbeitspunkt aus 12 V (L+) minus Spannungsabfall an R18.'
@@ -662,7 +662,7 @@
         uDc: 7.70, iDcUa: 525.0, vppMv: 180.0,
         noiseMv: 0.3, phaseRad: Math.PI, dwellSec: 2.2,
         biasType: 'Kollektor-Ruhepegel (L+)',
-        influenceFrom: { x: 461, y: 274, label: 'Kondensator C20 (4,7 nF)' },
+        influenceFrom: [{ x: 461, y: 274 }],
         influenceText: 'Einflusslinie von C20 (4,7 nF): Wirkt hochfrequent glättend zwischen Basis- und Kollektorpfad von V2.',
         simple: 'R21 führt das verstärkte Signal weiter zur nächsten Stufe V2.',
         tech: 'Vorwiderstand R21 (2,2 kΩ) zur Ankopplung an die PNP-Stufe V2.',
@@ -675,11 +675,11 @@
         uDc: 11.35, iDcUa: 1640.0, vppMv: 1200.0,
         noiseMv: 0.0, phaseRad: 0.0, dwellSec: 3.4,
         biasType: 'Schalt-/Schwellen-Vorspannung (PNP)',
-        influenceFrom: { x: 461, y: 274, label: 'Glättung durch C20 (4,7 nF)' },
-        influenceText: 'Einflusslinie von C20: Glättet Störungen und verrundet schnelle Übergänge.',
+        influenceFrom: [{ x: 461, y: 274 }],
+        influenceText: 'Direkt in V2 + C20: PNP-Stufe V2 verstärkt auf ~1,20 Vss, C20 (4,7 nF) glättet hochfrequente Reste.',
         simple: 'V2 (ein PNP-Transistor) verstärkt das Signal weiter auf ca. 1,20 Vss als saubere Sinuskurve.',
         tech: 'PNP-Stufe V2 mit C20 (4,7 nF) zur hochfrequenten Glättung; Sinus bleibt sauber ohne Eindellung.',
-        bias: 'Schwellen-Vorspannung am PNP-Emitter (L+ = 12 V): Basis liegt ca. 0,65 V unter L+ bei Durchsteuerung.'
+        bias: 'Schwellen-Vorspannung am PNP-Emitter (L+ = 12 V): Basis liegt ca. 0,65 V unter L+.'
       },
       {
         id: 'mp2',
@@ -688,8 +688,8 @@
         uDc: 11.80, iDcUa: 1640.0, vppMv: 1200.0,
         noiseMv: 0.0, phaseRad: 0.0, dwellSec: 2.8,
         biasType: 'Kollektor-Ruhepegel (L+)',
-        influenceFrom: { x: 504, y: 373, label: 'Massewiderstand R23 (8,2 kΩ)' },
-        influenceText: 'Einflusslinie von R23 (8,2 kΩ): Zieht den Knoten bei gesperrtem Transistor nach Masse, während V2 nach L+ steuert.',
+        influenceFrom: [{ x: 504, y: 373 }],
+        influenceText: 'Einflusslinie von R23 (8,2 kΩ): Arbeitswiderstand gegen Masse; am Messpunkt (2) liegen +11,80 V DC.',
         simple: 'Am Messpunkt (2) liegt ein hoher Gleichspannungs-Sockel von +11,80 V.',
         tech: 'Durch die PNP-Ansteuerung liegt der Gleichspannungspegel am Kollektor bei +11,80 V DC.',
         bias: 'Hoher Kollektor-DC-Pegel durch PNP-Stufe V2 gegen L+.'
@@ -701,7 +701,7 @@
         uDc: 0.00, iDcUa: 0.0, vppMv: 1200.0,
         noiseMv: 0.0, phaseRad: 0.0, dwellSec: 2.6,
         biasType: 'DC-Trennung (0,00 V)',
-        influenceFrom: { x: 598, y: 174, label: 'Spannungsteiler R26 (220kΩ) / R27 (100kΩ)' },
+        influenceFrom: [{ x: 598, y: 174 }],
         influenceText: 'Einflusslinie zum Teiler R26/R27: C24 blockt die +11,80 V ab, bevor R26/R27 den neuen Arbeitspunkt setzt.',
         simple: 'C24 schneidet die +11,80 V Gleichspannung ab – der Sockel geht auf 0,00 V zurück.',
         tech: 'Koppelkondensator C24 (0,47 µF) trennt den DC-Sockel (+11,80 V) sauber ab.',
@@ -714,24 +714,63 @@
         uDc: 3.75, iDcUa: 0.7, vppMv: 1200.0,
         noiseMv: 0.0, phaseRad: 0.0, dwellSec: 3.0,
         biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
-        influenceFrom: { x: 598, y: 274, label: 'Teiler R26 (220kΩ) / R27 (100kΩ) → +3,75 V' },
-        influenceText: 'Einflusslinie vom Teiler R26/R27: Stellt exakt +3,75 V Vorspannung für die Basis von V3 ein.',
+        influenceFrom: [{ x: 598, y: 174 }, { x: 598, y: 373 }],
+        influenceText: 'Spannungsteiler R26 (220 kΩ) & R27 (100 kΩ): Stellt hier vor V3 exakt +3,75 V Basisvorspannung ein.',
         simple: 'Zwischen Teiler R26/R27 und V3 stellt sich eine ruhige Vorspannung von +3,75 V ein.',
         tech: 'U_B3 = 12,0 V · 100 kΩ / (220 kΩ + 100 kΩ) = +3,75 V DC (I_q3 = 37,5 µA).',
         bias: 'Arbeitspunkt-Vorspannung für Endstufe V3 (+3,75 V).'
       },
       {
-        id: 'v3_c28_out',
-        short: '12. V3 → C28 → Aus',
+        id: 'v3',
+        short: '12. V3 (Endstufe)',
+        x: 672, y: 274,
+        uDc: 3.75, iDcUa: 141.0, vppMv: 2800.0,
+        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 3.4,
+        biasType: 'Arbeitspunkt-Vorspannung (Teiler)',
+        influenceFrom: [{ x: 712, y: 112 }, { x: 686, y: 373 }],
+        influenceText: 'Direkt in V3: Ausgangsstufe bringt das Signal mit R28 (5,6 kΩ) & R29 (22 kΩ) auf den Endpegel (~2,80 Vss).',
+        simple: 'Jetzt passiert die Signalformung direkt im Transistor V3: Das Signal erhält seine volle Ausgangshöhe (~2,80 Vss) bei ruhigem +3,75 V Basispegel.',
+        tech: 'Stufe V3 mit R28 (5,6 kΩ) und Emittergegenkopplung R29 (22 kΩ): liefert einen sauberen, niederohmigen Ausgangshub von ~2,80 Vss.',
+        bias: 'V3 arbeitet auf seinem Arbeitspunkt U_B3 = +3,75 V, U_E3 ≈ +3,10 V (I_C3 ≈ 141 µA).'
+      },
+      {
+        id: 'kollektor_v3',
+        short: '13. Kollektor V3',
+        x: 712, y: 184,
+        uDc: 11.21, iDcUa: 141.0, vppMv: 2800.0,
+        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 2.8,
+        biasType: 'Kollektor-Ruhepegel (L+)',
+        influenceFrom: [{ x: 712, y: 112 }],
+        influenceText: 'Einflusslinie von R28 (5,6 kΩ): An R28 fallen 0,79 V von den 12 V ab → +11,21 V DC am Kollektor V3.',
+        simple: 'Hier am Kollektor von V3 liegt vor dem letzten Kondensator noch der Gleichspannungs-Sockel von +11,21 V an.',
+        tech: 'U_C3 = 12,0 V - (141 µA · 5,6 kΩ) ≈ +11,21 V DC.',
+        bias: 'Kollektor-Arbeitspunkt von V3 aus L+ (12 V) minus Spannungsabfall über R28.'
+      },
+      {
+        id: 'c28',
+        short: '14. C28',
+        x: 748, y: 184,
+        uDc: 0.00, iDcUa: 0.0, vppMv: 2800.0,
+        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 2.6,
+        biasType: 'DC-Trennung (0,00 V)',
+        influenceFrom: [{ x: 712, y: 184 }],
+        influenceText: 'Einflusslinie vom Kollektor V3: C28 (2,2 µF) blockt die +11,21 V Gleichspannung komplett ab.',
+        simple: 'C28 schneidet den +11,21 V Gleichspannungs-Sockel ab, sodass die Kurve wieder sauber auf 0 V sitzt.',
+        tech: 'Ausgangs-Koppelkondensator C28 (2,2 µF) trennt den DC-Arbeitspunkt (+11,21 V) galvanisch ab.',
+        bias: 'Nach C28 beträgt U_DC = 0,00 V und I_DC = 0,0 µA.'
+      },
+      {
+        id: 'ausgang',
+        short: '15. Ausgang',
         x: 786, y: 184,
         uDc: 0.00, iDcUa: 0.0, vppMv: 2800.0,
-        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 3.2,
+        noiseMv: 0.0, phaseRad: Math.PI, dwellSec: 2.6,
         biasType: 'Ausgang DC-frei (0,00 V)',
-        influenceFrom: { x: 712, y: 112, label: 'R28 (5,6 kΩ), R29 (22 kΩ) & C28 (2,2 µF)' },
-        influenceText: 'Einflusslinie von V3, R28/R29 & C28: Starke Gegenkopplung (v_u3 ≈ -0,255×) + C28 liefert sauberen Ausgang ohne DC-Sockel.',
-        simple: 'Am Ausgang kommt ein kräftiges, sauberes Sinussignal (~2,80 Vss) ohne Gleichspannung (0,00 V) heraus.',
-        tech: 'V3 arbeitet mit Gegenkopplung (R28 = 5,6 kΩ, R29 = 22 kΩ) und C28 (2,2 µF) blockt den Kollektor-DC-Anteil vollständig.',
-        bias: 'Ausgang ist durch C28 galvanisch DC-entkoppelt (0,00 V DC).'
+        influenceFrom: [],
+        influenceText: 'Fertiges Ausgangssignal: Saubere Sinuskurve (~2,80 Vss) ohne Gleichspannungs-Sockel (0,00 V DC).',
+        simple: 'Am Ausgang kommt das fertige, verstärkte und gleichspannungsfreie Signal heraus.',
+        tech: 'Sauberes Ausgangssignal (~2,80 Vss, 0,00 V DC) zur Weiterverarbeitung.',
+        bias: 'Vollständig DC-frei (0,00 V DC).'
       }
     ];
 
@@ -746,7 +785,10 @@
       { from: 7, to: 8, pts: [[504, 185], [504, 292]], dur: 1.3 },
       { from: 8, to: 9, pts: [[504, 292], [544, 292], [544, 274], [559, 274]], dur: 1.2 },
       { from: 9, to: 10, pts: [[559, 274], [622, 274]], dur: 1.2 },
-      { from: 10, to: 11, pts: [[622, 274], [672, 274], [712, 274], [712, 184], [786, 184]], dur: 1.8 }
+      { from: 10, to: 11, pts: [[622, 274], [672, 274]], dur: 1.1 },
+      { from: 11, to: 12, pts: [[672, 274], [712, 274], [712, 184]], dur: 1.4 },
+      { from: 12, to: 13, pts: [[712, 184], [748, 184]], dur: 1.0 },
+      { from: 13, to: 14, pts: [[748, 184], [786, 184]], dur: 1.0 }
     ];
 
     const TIMELINE = [];
@@ -865,24 +907,26 @@
 
     function drawInfluenceLine(state, st) {
       influenceLayer.innerHTML = '';
-      if (!st.influenceFrom) return;
+      if (!st.influenceFrom || st.influenceFrom.length === 0) return;
 
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', st.influenceFrom.x);
-      line.setAttribute('y1', st.influenceFrom.y);
-      line.setAttribute('x2', state.x);
-      line.setAttribute('y2', state.y);
-      line.setAttribute('stroke', '#ef4444');
-      line.setAttribute('stroke-width', '2.5');
-      line.setAttribute('stroke-dasharray', '6 4');
-      influenceLayer.appendChild(line);
+      st.influenceFrom.forEach(src => {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', src.x);
+        line.setAttribute('y1', src.y);
+        line.setAttribute('x2', state.x);
+        line.setAttribute('y2', state.y);
+        line.setAttribute('stroke', '#ef4444');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('stroke-dasharray', '6 4');
+        influenceLayer.appendChild(line);
 
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('cx', st.influenceFrom.x);
-      dot.setAttribute('cy', st.influenceFrom.y);
-      dot.setAttribute('r', '5.5');
-      dot.setAttribute('fill', '#ef4444');
-      influenceLayer.appendChild(dot);
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', src.x);
+        dot.setAttribute('cy', src.y);
+        dot.setAttribute('r', '5.5');
+        dot.setAttribute('fill', '#ef4444');
+        influenceLayer.appendChild(dot);
+      });
     }
 
     function drawScope(state) {
@@ -901,7 +945,6 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      // 0-V-Masse-Referenzlinie
       const baseZeroY = h * 0.72;
       ctx.strokeStyle = '#334155';
       ctx.setLineDash([4, 4]);
@@ -911,7 +954,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // DC-Sockel-Linie im Oszilloskop (0..12 V -> nach oben)
       const dcLineY = baseZeroY - (state.uDc / 12.0) * 110;
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
       ctx.lineWidth = 1.6;
@@ -920,7 +962,6 @@
       ctx.lineTo(w, dcLineY);
       ctx.stroke();
 
-      // Reiner Sinus (kein tanh -> keine Eindellung!)
       let ampPx;
       if (state.vppMv <= 300) {
         ampPx = 12 + (state.vppMv / 300) * 28;
